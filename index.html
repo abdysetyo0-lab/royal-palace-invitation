@@ -2101,7 +2101,7 @@
   <!-- Fixed Rock-Solid Palace Stage (Zero Shake + Sunbeams + Intro Gate Video) -->
   <div class="cinematic-stage" aria-hidden="true">
     <img
-      src="assets/bg-palace.jpg"
+      src="bg-palace.jpg"
       alt=""
       class="palace-still-bg"
     />
@@ -2113,8 +2113,8 @@
 
     <video
       id="introVideo"
-      src="assets/intro.mp4"
-      poster="assets/cover-palace.jpg"
+      src="intro.mp4"
+      poster="cover-palace.jpg"
       muted
       playsinline
       webkit-playsinline
@@ -2127,8 +2127,8 @@
 
   <!-- 60fps Swaying Sage Foliage — Upper Arch Layer (Behind Cards) -->
   <div class="foliage-stage" id="foliageBack" aria-hidden="true">
-    <img src="assets/vine-left.png" alt="" class="living-vine vine-tl" onerror="this.style.display='none'" />
-    <img src="assets/vine-right.png" alt="" class="living-vine vine-tr" onerror="this.style.display='none'" />
+    <img src="vine-left.png" alt="" class="living-vine vine-tl" onerror="this.style.display='none'" />
+    <img src="vine-right.png" alt="" class="living-vine vine-tr" onerror="this.style.display='none'" />
   </div>
 
   <!-- Delicate Golden Sun-Motes, Fountain Shimmer & Petals Canvas -->
@@ -2139,8 +2139,8 @@
 
   <!-- 60fps Swaying Sage Foliage — Foreground Corner Depth Layer -->
   <div class="foliage-stage" id="foliageFront" aria-hidden="true">
-    <img src="assets/vine-left.png" alt="" class="living-vine vine-bl" onerror="this.style.display='none'" />
-    <img src="assets/vine-right.png" alt="" class="living-vine vine-br" onerror="this.style.display='none'" />
+    <img src="vine-left.png" alt="" class="living-vine vine-bl" onerror="this.style.display='none'" />
+    <img src="vine-right.png" alt="" class="living-vine vine-br" onerror="this.style.display='none'" />
   </div>
 
   <!-- 3D Royal Butterflies: Front Layer (Drifting Softly Above) -->
@@ -2180,10 +2180,10 @@
 
   <!-- Dual-Audio System: Track 1 (Gate Intro) -> Smooth Crossfade -> Track 2 (Main Loop) -->
   <audio id="introAudio" preload="auto">
-    <source src="assets/intro-music.mp3" type="audio/mpeg" />
+    <source src="intro-music.mp3" type="audio/mpeg" />
   </audio>
   <audio id="bgAudio" loop preload="auto">
-    <source src="assets/music.mp3" type="audio/mpeg" />
+    <source src="music.mp3" type="audio/mpeg" />
   </audio>
 
   <main class="app-shell">
@@ -2234,7 +2234,7 @@
          ====================================================== -->
     <section class="inv-section on-emerald" id="ayat">
       <div class="quote-arch-card reveal-bloom">
-        <img src="assets/floral-top.png" alt="" class="floral-ornament" style="margin-bottom: 14px;" />
+        <img src="floral-top.png" alt="" class="floral-ornament" style="margin-bottom: 14px;" />
         <p class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
         <p class="quote-text">
           “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”
@@ -2280,7 +2280,7 @@
                 <span class="arch-monogram-role">The Bride</span>
               </div>
             </div>
-            <img src="assets/floral-bottom.png" alt="" class="arch-floral-accent" />
+            <img src="floral-bottom.png" alt="" class="arch-floral-accent" />
           </div>
           <p class="person-role">Mempelai Wanita</p>
           <h3 class="person-name">Rania Putri Azzahra, S.Pd.</h3>
@@ -2307,7 +2307,7 @@
                 <span class="arch-monogram-role">The Groom</span>
               </div>
             </div>
-            <img src="assets/floral-bottom.png" alt="" class="arch-floral-accent" style="animation-delay: -3.2s;" />
+            <img src="floral-bottom.png" alt="" class="arch-floral-accent" style="animation-delay: -3.2s;" />
           </div>
           <p class="person-role">Mempelai Pria</p>
           <h3 class="person-name">Fajar Pratama, S.Kom.</h3>
@@ -2511,7 +2511,7 @@
       </div>
 
       <div class="doa-mode-panel reveal-bloom">
-        <img src="assets/floral-top.png" alt="" class="floral-ornament" style="margin-bottom: 16px;" />
+        <img src="floral-top.png" alt="" class="floral-ornament" style="margin-bottom: 16px;" />
         <p class="doa-arabic">
           بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
         </p>
@@ -2661,7 +2661,7 @@
           Keluarga Besar Bpk. Hendra Wijaya & Bpk. Bambang Sutrisno
         </p>
 
-        <img src="assets/floral-bottom.png" alt="" class="floral-ornament bottom-sway" style="margin-top: 22px; max-width: 230px;" />
+        <img src="floral-bottom.png" alt="" class="floral-ornament bottom-sway" style="margin-top: 22px; max-width: 230px;" />
 
         <div class="brand-footer">
           Digital Invitation by <strong>AbdySetyo Digital</strong>
@@ -2844,7 +2844,7 @@
             fadeVolume(introAudio, INTRO_TARGET_VOL, 650);
           })
           .catch(() => {
-            // Fallback: if assets/intro-music.mp3 is missing, immediately play main music
+            // Fallback: if intro-music.mp3 is missing, immediately play main music
             introAudioFailed = true;
             startMainTrack(1400);
           });
@@ -2909,7 +2909,7 @@
             showToast('Musik diputar');
           })
           .catch(() => {
-            showToast('Taruh assets/intro-music.mp3 & assets/music.mp3');
+            showToast('Taruh intro-music.mp3 & music.mp3');
           });
       }
     });
