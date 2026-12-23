@@ -1,22 +1,22 @@
 window.DATA_KLIEN = {
   "tema": "Royal Palace",
   "inisial": "A&R",
-  "namaPanggilanGabungan": "Anwar& Rona",
-  "judulWeb": "The Royal Wedding of Rona & Anwar",
+  "namaPanggilanGabungan": "Al ghozali & Raisa",
+  "judulWeb": "The Royal Wedding of Raisa & AL",
   "teksTanggalCover": "Minggu, 20 Juli 2027",
   "tanggalCountdown": "2027-07-20T08:00",
   "modeFoto": true,
   "wanita": {
-    "namaPanggilan": "Rona",
-    "namaLengkap": "Rona nurunnazila S.Pd",
-    "keteranganOrtu": "Putri Ke 3 dari bapak sayyidin dan ibu fulan",
-    "instagram": "@yoonabecca"
+    "namaPanggilan": "Raisa",
+    "namaLengkap": "Raisa nazlia S.Pd",
+    "keteranganOrtu": "Putri Ke 3 dari bapak samsul dan ibu fatimah",
+    "instagram": "@raisa_21"
   },
   "pria": {
-    "namaPanggilan": "Anwar",
-    "namaLengkap": "Mohammad Khairul Anwar",
-    "keteranganOrtu": "Putra Pertama dari ibu khasanah dan bapak darpin",
-    "instagram": "@AbdySetyoDigital"
+    "namaPanggilan": "AL",
+    "namaLengkap": "AL Ghozali S.Kom",
+    "keteranganOrtu": "Putra Pertama dari ibu khotimah dan bapak dasrim",
+    "instagram": "@elghozali_43"
   },
   "akad": {
     "judul": "Akad Nikah",
@@ -38,12 +38,12 @@ window.DATA_KLIEN = {
     "rekening1": {
       "bank": "BCA",
       "nomor": "1234567890",
-      "atasNama": "Fajar Pratama Wijaya"
+      "atasNama": "AL"
     },
     "rekening2": {
       "bank": "BRI / DANA",
       "nomor": "081234567890",
-      "atasNama": "Rania Putri Maharani"
+      "atasNama": "Raisa"
     },
     "alamatKado": "Jl. Melati No. 25, Kec. Brebes, Kab. Brebes, Jawa Tengah 52212"
   },
@@ -63,5 +63,16 @@ window.DATA_KLIEN = {
       "judul": "Menuju Pelaminan",
       "cerita": "InsyaAllah kami siap memulai babak baru kehidupan bersama sebagai pasangan suami istri."
     }
-  ]
+  ],
+  "foto": {
+    "wanita": "",
+    "pria": "",
+    "galeri": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  }
 };
