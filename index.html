@@ -1,0 +1,3622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Royal Wedding of Rania & Fajar — AbdySetyo Digital</title>
+
+  <!-- Google Fonts: Cinzel + Cormorant Garamond + Great Vibes + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ivory: #FAF8F3;
+      --ivory-glass: rgba(250, 248, 243, 0.82);
+      --ivory-strong: rgba(250, 248, 243, 0.90);
+      --emerald-deep: #1B2C1F;
+      --emerald-darker: #121E15;
+      --emerald-glass: rgba(21, 35, 25, 0.78);
+      --sage: #7A9072;
+      --sage-mid: #4B6047;
+      --sage-soft: #DCE4D8;
+      --gold: #C7A86D;
+      --gold-bright: #E8D3A2;
+      --gold-dark: #9B7D44;
+      --text-dark: #233025;
+      --text-muted: #556357;
+      --shadow-royal: 0 22px 50px rgba(14, 24, 16, 0.28);
+      --font-royal: 'Cinzel', Georgia, serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-dark);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(122, 144, 114, 0.22), transparent 48%),
+        radial-gradient(circle at 82% 84%, rgba(199, 168, 109, 0.16), transparent 48%),
+        #111A13;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* =======================================================
+       0. ROYAL CURTAIN PRELOADER
+       ======================================================= */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at center, #223526 0%, #111B13 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.75s ease, visibility 0.75s ease;
+    }
+
+    .preloader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-crest {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(232, 211, 162, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-royal);
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--gold-bright);
+      background: rgba(199, 168, 109, 0.08);
+    }
+
+    .preloader-crest::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      border-top-color: var(--gold-bright);
+      border-right-color: rgba(232, 211, 162, 0.35);
+      animation: spinSlow 1.8s linear infinite;
+    }
+
+    .preloader-text {
+      font-family: var(--font-royal);
+      font-size: 10px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: rgba(232, 211, 162, 0.78);
+    }
+
+    /* =======================================================
+       1. FIXED ROCK-SOLID PALACE STAGE (0% SHAKE + 60FPS NATURE)
+       ======================================================= */
+    .cinematic-stage {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      z-index: 0;
+      overflow: hidden;
+      background-color: var(--emerald-darker);
+      box-shadow: 0 0 90px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Rock-Solid Courtyard Photograph (Zero AI Micro-Shake) */
+    .palace-still-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Volumetric Golden Morning Sunbeams (60fps GPU Opacity) */
+    .sunbeam-layer {
+      position: absolute;
+      inset: -12% -10%;
+      z-index: 2;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity 1.4s ease;
+    }
+
+    .sunbeam-layer.live {
+      opacity: 1;
+    }
+
+    .sun-ray {
+      position: absolute;
+      top: -15%;
+      height: 130%;
+      transform-origin: top center;
+      filter: blur(18px);
+      will-change: opacity, transform;
+    }
+
+    .sun-ray-1 {
+      left: 10%;
+      width: 34%;
+      background: linear-gradient(180deg, rgba(255, 246, 214, 0.42) 0%, rgba(232, 211, 162, 0.14) 55%, transparent 100%);
+      animation: rayPulseA 8.5s ease-in-out infinite;
+    }
+
+    .sun-ray-2 {
+      left: 44%;
+      width: 28%;
+      background: linear-gradient(180deg, rgba(255, 249, 226, 0.36) 0%, rgba(232, 211, 162, 0.12) 52%, transparent 100%);
+      animation: rayPulseB 10.5s ease-in-out infinite;
+    }
+
+    @keyframes rayPulseA {
+      0%, 100% { opacity: 0.48; transform: rotate(-16deg) translate3d(0, 0, 0); }
+      50%      { opacity: 0.85; transform: rotate(-12deg) translate3d(8px, 0, 0); }
+    }
+
+    @keyframes rayPulseB {
+      0%, 100% { opacity: 0.72; transform: rotate(-9deg) translate3d(0, 0, 0); }
+      50%      { opacity: 0.38; transform: rotate(-13deg) translate3d(-6px, 0, 0); }
+    }
+
+    /* Intro Palace Gate Opening Video (Plays Once -> Sun-Bloom Fade Out) */
+    #introVideo {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      will-change: opacity, transform;
+      transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #introVideo.fade-out {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) scale(1.08);
+    }
+
+    /* Golden Sun-Bloom Flash Bridging Gate -> Courtyard */
+    .sun-bloom-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 248, 224, 0.85) 0%, rgba(232, 211, 162, 0.36) 46%, transparent 78%);
+      opacity: 0;
+      transition: opacity 0.65s ease-in-out;
+    }
+
+    .sun-bloom-flash.active {
+      opacity: 1;
+    }
+
+    .stage-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(250, 248, 243, 0.18) 0%,
+        rgba(250, 248, 243, 0.02) 38%,
+        rgba(250, 248, 243, 0) 68%,
+        rgba(18, 30, 21, 0.42) 100%
+      );
+      transition: background 0.9s ease;
+    }
+
+    .stage-scrim.scrolled {
+      background: linear-gradient(
+        180deg,
+        rgba(18, 30, 21, 0.22) 0%,
+        rgba(250, 248, 243, 0.06) 46%,
+        rgba(18, 30, 21, 0.32) 100%
+      );
+    }
+
+    /* =======================================================
+       1B. 60FPS LIVING BOTANICAL FOLIAGE FRAME (4 SWAY LAYERS)
+       ======================================================= */
+    .foliage-stage {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.3s ease;
+    }
+
+    .foliage-stage.live {
+      opacity: 1;
+    }
+
+    #foliageBack {
+      z-index: 4;
+    }
+
+    #foliageFront {
+      z-index: 28;
+    }
+
+    .living-vine {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+      filter: drop-shadow(0 8px 14px rgba(14, 24, 16, 0.26));
+    }
+
+    .vine-tl {
+      top: -14px;
+      left: -18px;
+      width: 60%;
+      max-width: 264px;
+      transform-origin: 8% 6%;
+      animation: windLeftTop 6.8s ease-in-out infinite;
+    }
+
+    .vine-tr {
+      top: -14px;
+      right: -18px;
+      width: 60%;
+      max-width: 264px;
+      transform-origin: 92% 6%;
+      animation: windRightTop 7.7s ease-in-out infinite;
+    }
+
+    .vine-bl {
+      bottom: -36px;
+      left: -34px;
+      width: 46%;
+      max-width: 204px;
+      opacity: 0.9;
+      transform-origin: 12% 92%;
+      filter: drop-shadow(0 -4px 12px rgba(12, 22, 14, 0.34));
+      animation: windLeftBottom 8.4s ease-in-out infinite;
+    }
+
+    .vine-br {
+      bottom: -36px;
+      right: -34px;
+      width: 46%;
+      max-width: 204px;
+      opacity: 0.9;
+      transform-origin: 88% 92%;
+      filter: drop-shadow(0 -4px 12px rgba(12, 22, 14, 0.34));
+      animation: windRightBottom 9.2s ease-in-out infinite;
+    }
+
+    @keyframes windLeftTop {
+      0%, 100% { transform: rotate(-1.8deg) translate3d(0, 0, 0); }
+      35%      { transform: rotate(2.1deg) translate3d(4px, 2px, 0); }
+      70%      { transform: rotate(0.4deg) translate3d(1px, 3px, 0); }
+    }
+
+    @keyframes windRightTop {
+      0%, 100% { transform: rotate(1.9deg) translate3d(0, 0, 0); }
+      40%      { transform: rotate(-2.2deg) translate3d(-4px, 2px, 0); }
+      75%      { transform: rotate(-0.3deg) translate3d(-1px, 3px, 0); }
+    }
+
+    @keyframes windLeftBottom {
+      0%, 100% { transform: scaleY(-1) rotate(-2.4deg) translate3d(0, 0, 0); }
+      50%      { transform: scaleY(-1) rotate(2.6deg) translate3d(5px, -2px, 0); }
+    }
+
+    @keyframes windRightBottom {
+      0%, 100% { transform: scaleY(-1) rotate(2.5deg) translate3d(0, 0, 0); }
+      50%      { transform: scaleY(-1) rotate(-2.4deg) translate3d(-5px, -2px, 0); }
+    }
+
+    /* Delicate Golden Sun-Motes, Petals & Fountain Sparkles Canvas */
+    #ambientCanvas {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* =======================================================
+       1C. 3D ROYAL BUTTERFLY LAYERS (5 BACK + 5 FRONT = 10)
+       ======================================================= */
+    .butterfly-stage {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #butterflyBack {
+      z-index: 7;
+    }
+
+    #butterflyFront {
+      z-index: 35;
+    }
+
+    .bf-entity {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      will-change: transform;
+      perspective: 260px;
+    }
+
+    .bf-rig {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .bf-wing {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      will-change: transform;
+      backface-visibility: visible;
+    }
+
+    .bf-wing svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .bf-wing-l {
+      left: 0;
+      transform-origin: 100% 50%;
+    }
+
+    .bf-wing-r {
+      right: 0;
+      transform-origin: 0% 50%;
+    }
+
+    .bf-body {
+      position: absolute;
+      left: 50%;
+      top: 26%;
+      width: 2.2px;
+      height: 44%;
+      transform: translateX(-50%);
+      border-radius: 99px;
+      background: linear-gradient(180deg, #4B3A1D 0%, #8C6D37 55%, #3C2F18 100%);
+      box-shadow: 0 0 4px rgba(232, 211, 162, 0.5);
+    }
+
+    /* Transparent Scrollable Frame */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: transparent;
+      overflow-x: clip;
+    }
+
+    /* Top Scroll Progress Hairline */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      height: 3px;
+      z-index: 95;
+      background: rgba(232, 211, 162, 0.16);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .scroll-progress.visible {
+      opacity: 1;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sage), var(--gold), var(--gold-bright));
+      transition: width 0.1s linear;
+    }
+
+    /* =======================================================
+       2. FLOATING ROYAL CONTROLS (MODE, AUTO-SCROLL, MUSIC)
+       ======================================================= */
+    .top-controls {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      width: 100%;
+      max-width: 440px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 85;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .top-controls.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .right-control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 211, 162, 0.58);
+      background: rgba(18, 30, 21, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #FAF6EC;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .ctrl-pill:active {
+      transform: scale(0.95);
+    }
+
+    .ctrl-pill svg {
+      width: 14px;
+      height: 14px;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .ctrl-icon-btn {
+      pointer-events: auto;
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.25px solid rgba(232, 211, 162, 0.68);
+      background: rgba(18, 30, 21, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+      transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .ctrl-icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .ctrl-icon-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--emerald-darker);
+      border-color: var(--gold-bright);
+    }
+
+    .ctrl-icon-btn.playing svg {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* =======================================================
+       3. SECTION 1: ROYAL PALACE GATE COVER & REVEAL
+       ======================================================= */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 660px;
+      background: transparent;
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10vh 24px 34px;
+      text-align: center;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cover-overlay.hidden-gate {
+      opacity: 0;
+      transform: scale(1.07);
+      pointer-events: none;
+    }
+
+    .cover-top {
+      padding: 16px 24px 14px;
+      border-radius: 30px;
+      background: radial-gradient(ellipse at center, rgba(250, 248, 243, 0.72) 0%, rgba(250, 248, 243, 0) 76%);
+      animation: gentleFadeDown 1.05s ease both;
+    }
+
+    .royal-monogram {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(250, 248, 243, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      font-family: var(--font-royal);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--emerald-deep);
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 22px rgba(27, 44, 31, 0.16), inset 0 0 0 3px rgba(199, 168, 109, 0.25);
+    }
+
+    .eyebrow-royal {
+      font-family: var(--font-royal);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 3.6px;
+      text-transform: uppercase;
+      color: var(--sage-mid);
+      margin-bottom: 6px;
+      text-shadow: 0 1px 10px rgba(250, 248, 243, 0.95);
+    }
+
+    .couple-script {
+      font-family: var(--font-script);
+      font-size: 54px;
+      font-weight: 400;
+      line-height: 1.06;
+      color: var(--emerald-deep);
+      text-shadow: 0 2px 18px rgba(250, 248, 243, 0.98), 0 0 28px rgba(255, 252, 242, 0.9);
+    }
+
+    .wedding-date-royal {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+      font-family: var(--font-royal);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3.2px;
+      color: var(--emerald-deep);
+      text-shadow: 0 1px 8px rgba(250, 248, 243, 0.95);
+    }
+
+    .wedding-date-royal::before,
+    .wedding-date-royal::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+    }
+
+    .cover-guest-card {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      padding: 20px 22px 22px;
+      border-radius: 24px;
+      background: rgba(250, 248, 243, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(199, 168, 109, 0.68);
+      box-shadow: 0 20px 44px rgba(14, 24, 16, 0.28), inset 0 0 0 5px rgba(250, 248, 243, 0.4), inset 0 0 0 6px rgba(199, 168, 109, 0.28);
+      animation: gentleFadeUp 1.05s 0.18s ease both;
+    }
+
+    .guest-prefix {
+      font-size: 10.5px;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    .guest-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      margin: 5px 0 15px;
+      line-height: 1.18;
+    }
+
+    .btn-royal {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px 22px;
+      border: 1px solid rgba(232, 211, 162, 0.75);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1E3223 0%, #3E543C 55%, #1B2C1F 100%);
+      color: #FCF9F2;
+      font-family: var(--font-royal);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(18, 30, 21, 0.34);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-royal::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 246, 214, 0.38), transparent);
+      transform: skewX(-24deg);
+      animation: shimmerSweep 3.2s infinite;
+    }
+
+    .btn-royal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(18, 30, 21, 0.4);
+    }
+
+    .btn-royal:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -120%; }
+      38%, 100% { left: 165%; }
+    }
+
+    .hero-revealed {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20vh 24px 96px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .hero-title-group {
+      padding: 18px 26px;
+      border-radius: 32px;
+      background: radial-gradient(ellipse at center, rgba(250, 248, 243, 0.72) 0%, rgba(250, 248, 243, 0) 76%);
+      opacity: 0;
+      transform: translateY(22px) scale(0.94);
+      filter: blur(8px);
+      transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 1.2s ease;
+    }
+
+    .hero-title-group.bloom {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .hero-title-group .couple-script {
+      font-size: 58px;
+      margin: 4px 0 8px;
+    }
+
+    .hero-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(250, 248, 243, 0.84);
+      border: 1px solid rgba(199, 168, 109, 0.7);
+      font-family: var(--font-royal);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      color: var(--emerald-deep);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(18, 30, 21, 0.14);
+    }
+
+    .scroll-cue {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: #FAF8F3;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      pointer-events: auto;
+      text-decoration: none;
+    }
+
+    .scroll-cue.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-cue span {
+      font-family: var(--font-royal);
+      font-size: 9.5px;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .scroll-mouse {
+      width: 22px;
+      height: 34px;
+      border-radius: 99px;
+      border: 1.5px solid rgba(250, 248, 243, 0.9);
+      background: rgba(18, 30, 21, 0.44);
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+
+    .scroll-dot {
+      width: 4px;
+      height: 7px;
+      border-radius: 4px;
+      background: var(--gold-bright);
+      animation: scrollBounce 1.7s infinite;
+    }
+
+    @keyframes scrollBounce {
+      0% { transform: translateY(0); opacity: 1; }
+      70% { transform: translateY(10px); opacity: 0.15; }
+      100% { transform: translateY(0); opacity: 0; }
+    }
+
+    /* =======================================================
+       4. PALACE WINDOW SECTIONS & DOUBLE-BORDER ROYAL CARDS
+       ======================================================= */
+    section.inv-section {
+      position: relative;
+      padding: 44px 30px;
+      background: transparent;
+      overflow: visible;
+    }
+
+    .royal-card-ivory {
+      position: relative;
+      padding: 28px 20px;
+      border-radius: 24px;
+      background: var(--ivory-glass);
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+      border: 1px solid rgba(199, 168, 109, 0.65);
+      box-shadow: var(--shadow-royal);
+    }
+
+    .royal-card-ivory::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 19px;
+      border: 1px solid rgba(199, 168, 109, 0.28);
+      pointer-events: none;
+    }
+
+    .royal-card-emerald {
+      position: relative;
+      padding: 28px 20px;
+      border-radius: 24px;
+      background: var(--emerald-glass);
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+      border: 1px solid rgba(232, 211, 162, 0.56);
+      box-shadow: var(--shadow-royal);
+      color: #F6F3EB;
+    }
+
+    .royal-card-emerald::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 19px;
+      border: 1px solid rgba(232, 211, 162, 0.22);
+      pointer-events: none;
+    }
+
+    /* Calm Breeze Sway for Card Floral Ornaments */
+    .floral-ornament {
+      position: relative;
+      display: block;
+      width: 82%;
+      max-width: 280px;
+      margin: 0 auto;
+      z-index: 3;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 6px 12px rgba(14, 24, 16, 0.22));
+      transform-origin: center top;
+      animation: breezeSway 7.2s ease-in-out infinite;
+    }
+
+    .floral-ornament.bottom-sway {
+      transform-origin: center bottom;
+      animation: breezeSwayReverse 7.8s ease-in-out infinite;
+    }
+
+    @keyframes breezeSway {
+      0%, 100% { transform: rotate(-1.1deg); }
+      50% { transform: rotate(1.1deg); }
+    }
+
+    @keyframes breezeSwayReverse {
+      0%, 100% { transform: rotate(1.1deg); }
+      50% { transform: rotate(-1.1deg); }
+    }
+
+    @keyframes archBouquetSway {
+      0%, 100% { transform: translateX(-50%) rotate(-1.1deg); }
+      50% { transform: translateX(-50%) rotate(1.1deg); }
+    }
+
+    /* Section Headings */
+    .section-head {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .head-banner-ivory {
+      padding: 20px 18px 22px;
+      border-radius: 22px;
+      background: var(--ivory-glass);
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+      border: 1px solid rgba(199, 168, 109, 0.62);
+      box-shadow: 0 16px 34px rgba(14, 24, 16, 0.18), inset 0 0 0 5px rgba(250, 248, 243, 0.35), inset 0 0 0 6px rgba(199, 168, 109, 0.22);
+    }
+
+    .head-banner-emerald {
+      padding: 20px 18px 22px;
+      border-radius: 22px;
+      background: var(--emerald-glass);
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+      border: 1px solid rgba(232, 211, 162, 0.54);
+      box-shadow: 0 16px 34px rgba(14, 24, 16, 0.24), inset 0 0 0 5px rgba(21, 35, 25, 0.45), inset 0 0 0 6px rgba(232, 211, 162, 0.18);
+    }
+
+    .section-kicker {
+      font-family: var(--font-royal);
+      font-size: 9.5px;
+      letter-spacing: 3.4px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .on-emerald .section-kicker {
+      color: var(--gold-bright);
+    }
+
+    .section-title {
+      font-family: var(--font-script);
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--emerald-deep);
+    }
+
+    .on-emerald .section-title {
+      color: #FAF6EC;
+    }
+
+    .section-desc {
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .on-emerald .section-desc {
+      color: rgba(246, 243, 235, 0.88);
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px auto 0;
+      width: 170px;
+    }
+
+    .gold-divider .line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+
+    .in-view .gold-divider .line,
+    .gold-divider.in-view .line {
+      transform: scaleX(1);
+    }
+
+    .gold-divider .crest-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px rgba(199, 168, 109, 0.45);
+    }
+
+    /* =======================================================
+       5. SCROLL REVEAL ENGINE
+       ======================================================= */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-bloom {
+      opacity: 0;
+      transform: scale(0.93);
+      filter: blur(5px);
+      transition: opacity 0.95s ease,
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.95s ease;
+    }
+
+    .reveal-3d {
+      opacity: 0;
+      transform: perspective(900px) rotateX(-18deg) translateY(24px);
+      transform-origin: top center;
+      transition: opacity 0.9s ease,
+                  transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.in-view,
+    .reveal-left.in-view,
+    .reveal-right.in-view,
+    .reveal-bloom.in-view,
+    .reveal-3d.in-view {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+
+    /* =======================================================
+       SECTION 2: AYAT PEMBUKA (ROYAL EMERALD ARCH)
+       ======================================================= */
+    .quote-arch-card {
+      position: relative;
+      z-index: 3;
+      padding: 46px 22px 34px;
+      border-radius: 190px 190px 26px 26px;
+      background: var(--emerald-glass);
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+      border: 1px solid rgba(232, 211, 162, 0.6);
+      text-align: center;
+      box-shadow:
+        var(--shadow-royal),
+        inset 0 0 0 6px rgba(21, 35, 25, 0.55),
+        inset 0 0 0 7px rgba(232, 211, 162, 0.24);
+    }
+
+    .bismillah-arabic {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .quote-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16.5px;
+      line-height: 1.82;
+      color: rgba(250, 248, 243, 0.95);
+    }
+
+    .quote-ref {
+      display: inline-block;
+      margin-top: 16px;
+      font-family: var(--font-royal);
+      font-size: 10px;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    /* =======================================================
+       SECTION 3: PROFIL MEMPELAI
+       ======================================================= */
+    .couple-wrapper {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .person-card {
+      text-align: center;
+      padding: 30px 20px 26px;
+    }
+
+    .arch-frame {
+      position: relative;
+      width: 188px;
+      height: 238px;
+      margin: 0 auto 24px;
+      padding: 7px;
+      border-radius: 120px 120px 18px 18px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(199, 168, 109, 0.24), rgba(122, 144, 114, 0.14));
+      box-shadow: 0 12px 28px rgba(27, 44, 31, 0.16);
+    }
+
+    .arch-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 112px 112px 13px 13px;
+      overflow: hidden;
+      background: var(--sage-soft);
+    }
+
+    .arch-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease, opacity 0.5s ease;
+    }
+
+    .person-card:hover .arch-photo {
+      transform: scale(1.04);
+    }
+
+    .arch-monogram-view {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, rgba(250, 248, 243, 0.98), rgba(220, 228, 216, 0.92));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      padding: 18px;
+    }
+
+    .arch-monogram-letter {
+      font-family: var(--font-script);
+      font-size: 86px;
+      line-height: 1;
+      color: var(--emerald-deep);
+      text-shadow: 0 4px 14px rgba(199, 168, 109, 0.38);
+    }
+
+    .arch-monogram-role {
+      margin-top: 8px;
+      font-family: var(--font-royal);
+      font-size: 9px;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--sage-mid);
+      border-top: 1px solid var(--gold);
+      padding-top: 6px;
+    }
+
+    body.no-photo-mode .arch-photo {
+      opacity: 0;
+    }
+
+    body.no-photo-mode .arch-monogram-view {
+      opacity: 1;
+    }
+
+    .arch-floral-accent {
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      width: 118%;
+      pointer-events: none;
+      transform-origin: center bottom;
+      filter: drop-shadow(0 5px 8px rgba(18, 30, 21, 0.2));
+      animation: archBouquetSway 7.6s ease-in-out infinite;
+    }
+
+    .person-role {
+      font-family: var(--font-royal);
+      font-size: 9.5px;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .person-name {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      margin: 6px 0 8px;
+      line-height: 1.2;
+    }
+
+    .person-parents {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .ig-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(122, 144, 114, 0.14);
+      border: 1px solid rgba(122, 144, 114, 0.36);
+      color: var(--emerald-deep);
+      font-size: 11.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .ampersand-crest {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: var(--emerald-glass);
+      border: 1px solid rgba(232, 211, 162, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-script);
+      font-size: 38px;
+      color: var(--gold-bright);
+      box-shadow: 0 10px 26px rgba(14, 24, 16, 0.26), inset 0 0 0 3px rgba(232, 211, 162, 0.18);
+    }
+
+    /* =======================================================
+       SECTION 4: COUNTDOWN, AKAD/RESEPSI & DRESS CODE
+       ======================================================= */
+    .countdown-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .cd-box {
+      padding: 15px 4px;
+      border-radius: 16px;
+      background: var(--emerald-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(232, 211, 162, 0.56);
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(14, 24, 16, 0.22);
+    }
+
+    .cd-num {
+      font-family: var(--font-royal);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-label {
+      font-family: var(--font-royal);
+      font-size: 8.5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: rgba(250, 248, 243, 0.82);
+      margin-top: 7px;
+    }
+
+    .event-stack {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .event-card {
+      text-align: center;
+      padding: 30px 20px 26px;
+    }
+
+    .event-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 99px;
+      background: var(--emerald-deep);
+      color: var(--gold-bright);
+      font-family: var(--font-royal);
+      font-size: 9px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 10px;
+      border: 1px solid rgba(232, 211, 162, 0.4);
+    }
+
+    .event-title {
+      font-family: var(--font-script);
+      font-size: 38px;
+      color: var(--emerald-deep);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .event-meta {
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      font-weight: 700;
+      color: var(--sage-mid);
+    }
+
+    .event-time {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin: 4px 0 12px;
+    }
+
+    .event-venue {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .event-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-sage, .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-sage {
+      background: var(--emerald-deep);
+      color: #FAF8F3;
+      border: 1px solid rgba(232, 211, 162, 0.35);
+    }
+
+    .btn-outline-gold {
+      background: rgba(250, 248, 243, 0.65);
+      color: var(--emerald-deep);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-sage:active, .btn-outline-gold:active {
+      transform: scale(0.96);
+    }
+
+    .dresscode-card {
+      margin-top: 20px;
+      text-align: center;
+      padding: 22px 18px;
+    }
+
+    .dresscode-title {
+      font-family: var(--font-royal);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .swatch-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px 0 4px;
+    }
+
+    .swatch-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid rgba(250, 248, 243, 0.78);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.26);
+    }
+
+    .swatch-name {
+      font-size: 10px;
+      color: rgba(250, 248, 243, 0.86);
+    }
+
+    /* =======================================================
+       SECTION 5: KISAH CINTA
+       ======================================================= */
+    .timeline-container {
+      position: relative;
+      z-index: 3;
+      padding: 6px 0;
+    }
+
+    .timeline-track {
+      position: absolute;
+      left: 17px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: rgba(232, 211, 162, 0.45);
+      border-radius: 2px;
+    }
+
+    .timeline-fill {
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-dark));
+      border-radius: 2px;
+      transition: height 0.15s ease-out;
+    }
+
+    .story-item {
+      position: relative;
+      padding-left: 42px;
+      margin-bottom: 18px;
+    }
+
+    .story-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-node {
+      position: absolute;
+      left: 9px;
+      top: 22px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ivory);
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 0 4px rgba(199, 168, 109, 0.28);
+    }
+
+    .story-card {
+      padding: 20px 18px;
+    }
+
+    .story-year {
+      display: inline-block;
+      font-family: var(--font-royal);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .story-heading {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      margin-bottom: 6px;
+    }
+
+    .story-body {
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    /* =======================================================
+       SECTION 6: GALERI / DOA & HARAPAN
+       ======================================================= */
+    .gallery-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1.5px solid rgba(232, 211, 162, 0.78);
+      background: rgba(250, 248, 243, 0.6);
+      cursor: pointer;
+      aspect-ratio: 3 / 4;
+      box-shadow: 0 14px 30px rgba(14, 24, 16, 0.24);
+    }
+
+    .gallery-item.arch-top {
+      border-radius: 110px 110px 18px 18px;
+    }
+
+    .gallery-item.wide-span {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .doa-mode-panel {
+      display: none;
+      position: relative;
+      z-index: 3;
+      padding: 36px 22px;
+      border-radius: 180px 180px 24px 24px;
+      background: var(--ivory-strong);
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+      border: 1.5px solid rgba(199, 168, 109, 0.7);
+      text-align: center;
+      box-shadow: var(--shadow-royal);
+    }
+
+    .doa-arabic {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.65;
+      color: var(--emerald-deep);
+      margin-bottom: 14px;
+    }
+
+    .doa-translation {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+
+    body.no-photo-mode .gallery-photo-wrap {
+      display: none;
+    }
+
+    body.no-photo-mode .doa-mode-panel {
+      display: block;
+    }
+
+    /* =======================================================
+       SECTION 7: WEDDING GIFT
+       ======================================================= */
+    .gift-trigger-wrap {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+    }
+
+    .btn-gift-toggle {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-bright);
+      background: linear-gradient(135deg, #DFC285 0%, #B79453 100%);
+      color: var(--emerald-darker);
+      font-family: var(--font-royal);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(14, 24, 16, 0.34);
+      transition: transform 0.25s ease;
+    }
+
+    .btn-gift-toggle:active {
+      transform: scale(0.96);
+    }
+
+    .gift-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, margin-top 0.5s ease;
+    }
+
+    .gift-drawer.open {
+      max-height: 760px;
+      opacity: 1;
+      margin-top: 22px;
+    }
+
+    .bank-card {
+      position: relative;
+      padding: 20px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(250, 248, 243, 0.94) 0%, rgba(235, 227, 208, 0.92) 100%);
+      color: var(--emerald-deep);
+      border: 1px solid rgba(199, 168, 109, 0.85);
+      box-shadow: 0 14px 30px rgba(14, 24, 16, 0.26);
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .bank-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .bank-name {
+      font-family: var(--font-royal);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--emerald-deep);
+    }
+
+    .bank-chip {
+      width: 34px;
+      height: 24px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #E2C68D, #A98647);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .bank-number {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--emerald-darker);
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bank-holder {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: none;
+      background: var(--emerald-deep);
+      color: #FAF8F3;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-copy:active {
+      transform: scale(0.95);
+    }
+
+    /* =======================================================
+       SECTION 8: RSVP & UCAPAN
+       ======================================================= */
+    .rsvp-stats {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .stat-pill {
+      padding: 13px 6px;
+      border-radius: 16px;
+      background: var(--ivory-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(199, 168, 109, 0.6);
+      text-align: center;
+      box-shadow: 0 10px 22px rgba(14, 24, 16, 0.16);
+    }
+
+    .stat-count {
+      font-family: var(--font-royal);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .rsvp-form-card {
+      margin-bottom: 18px;
+      padding: 24px 18px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--emerald-deep);
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(122, 144, 114, 0.4);
+      background: rgba(255, 255, 255, 0.94);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(199, 168, 109, 0.24);
+    }
+
+    .form-textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .wish-list {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .wish-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(250, 248, 243, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(199, 168, 109, 0.54);
+      box-shadow: 0 8px 20px rgba(14, 24, 16, 0.14);
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .wish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .wish-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wish-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--emerald-deep);
+      color: var(--gold-bright);
+      font-family: var(--font-royal);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wish-author {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--emerald-deep);
+    }
+
+    .wish-badge {
+      font-size: 10px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .badge-hadir { background: rgba(75, 96, 71, 0.16); color: var(--emerald-deep); }
+    .badge-tidak { background: rgba(168, 92, 82, 0.15); color: #8A3F36; }
+    .badge-ragu  { background: rgba(199, 168, 109, 0.24); color: #7C612E; }
+
+    .wish-msg {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .wish-time {
+      margin-top: 6px;
+      font-size: 10px;
+      color: #6E7B6F;
+    }
+
+    /* =======================================================
+       SECTION 9: PENUTUP & WATERMARK
+       ======================================================= */
+    .closing-section {
+      padding: 44px 30px 118px !important;
+      text-align: center;
+    }
+
+    .closing-names {
+      font-family: var(--font-script);
+      font-size: 48px;
+      color: var(--gold-bright);
+      margin: 14px 0 8px;
+    }
+
+    .brand-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(232, 211, 162, 0.28);
+      font-family: var(--font-royal);
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      color: rgba(246, 243, 235, 0.78);
+    }
+
+    .brand-footer strong {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    /* =======================================================
+       FLOATING BOTTOM GLASSMORPHISM NAVIGATION
+       ======================================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      width: calc(100% - 28px);
+      max-width: 412px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(18, 30, 21, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(232, 211, 162, 0.5);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 85;
+      opacity: 0;
+      transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bottom-nav.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .nav-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: rgba(250, 248, 243, 0.66);
+      text-decoration: none;
+      font-size: 9.5px;
+      font-weight: 500;
+      padding: 5px 8px;
+      border-radius: 14px;
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+
+    .nav-link svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .nav-link.active {
+      color: var(--gold-bright);
+      background: rgba(199, 168, 109, 0.2);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(12, 18, 13, 0.94);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: 92%;
+      max-height: 78dvh;
+      border-radius: 16px;
+      border: 1.5px solid rgba(232, 211, 162, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-close,
+    .lightbox-nav {
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 211, 162, 0.45);
+      background: rgba(18, 30, 21, 0.72);
+      color: var(--gold-bright);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .lightbox-close { top: 18px; right: 18px; }
+    .lightbox-prev  { left: 14px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next  { right: 14px; top: 50%; transform: translateY(-50%); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--emerald-deep);
+      color: #FAF8F3;
+      border: 1px solid var(--gold);
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes gentleFadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes gentleFadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- Royal Wax-Seal Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-crest">R&F</div>
+    <p class="preloader-text">Preparing Palace Gate</p>
+  </div>
+
+  <!-- Fixed Rock-Solid Palace Stage (Zero Shake + Sunbeams + Intro Gate Video) -->
+  <div class="cinematic-stage" aria-hidden="true">
+    <img
+      src="assets/bg-palace.jpg"
+      alt=""
+      class="palace-still-bg"
+    />
+
+    <div class="sunbeam-layer" id="sunbeamLayer">
+      <div class="sun-ray sun-ray-1"></div>
+      <div class="sun-ray sun-ray-2"></div>
+    </div>
+
+    <video
+      id="introVideo"
+      src="assets/intro.mp4"
+      poster="assets/cover-palace.jpg"
+      muted
+      playsinline
+      webkit-playsinline
+      preload="auto"
+    ></video>
+
+    <div class="sun-bloom-flash" id="sunBloomFlash"></div>
+    <div class="stage-scrim" id="stageScrim"></div>
+  </div>
+
+  <!-- 60fps Swaying Sage Foliage — Upper Arch Layer (Behind Cards) -->
+  <div class="foliage-stage" id="foliageBack" aria-hidden="true">
+    <img src="assets/vine-left.png" alt="" class="living-vine vine-tl" onerror="this.style.display='none'" />
+    <img src="assets/vine-right.png" alt="" class="living-vine vine-tr" onerror="this.style.display='none'" />
+  </div>
+
+  <!-- Delicate Golden Sun-Motes, Fountain Shimmer & Petals Canvas -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- 3D Royal Butterflies: Back Layer (Behind Frosted Cards) -->
+  <div class="butterfly-stage" id="butterflyBack" aria-hidden="true"></div>
+
+  <!-- 60fps Swaying Sage Foliage — Foreground Corner Depth Layer -->
+  <div class="foliage-stage" id="foliageFront" aria-hidden="true">
+    <img src="assets/vine-left.png" alt="" class="living-vine vine-bl" onerror="this.style.display='none'" />
+    <img src="assets/vine-right.png" alt="" class="living-vine vine-br" onerror="this.style.display='none'" />
+  </div>
+
+  <!-- 3D Royal Butterflies: Front Layer (Drifting Softly Above) -->
+  <div class="butterfly-stage" id="butterflyFront" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Floating Top Controls -->
+  <div class="top-controls" id="topControls">
+    <button class="ctrl-pill" id="modeToggleBtn" type="button" aria-label="Ubah Mode Foto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+      <span id="modeToggleLabel">Dengan Foto</span>
+    </button>
+
+    <div class="right-control-group">
+      <button class="ctrl-icon-btn" id="autoScrollBtn" type="button" title="Auto Scroll Sinematik" aria-label="Aktifkan atau Hentikan Auto Scroll">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="7 13 12 18 17 13"></polyline>
+          <polyline points="7 6 12 11 17 6"></polyline>
+        </svg>
+      </button>
+
+      <button class="ctrl-icon-btn" id="musicBtn" type="button" title="Musik Latar" aria-label="Putar atau Jeda Musik">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="2.5"></circle>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Dual-Audio System: Track 1 (Gate Intro) -> Smooth Crossfade -> Track 2 (Main Loop) -->
+  <audio id="introAudio" preload="auto">
+    <source src="assets/intro-music.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="bgAudio" loop preload="auto">
+    <source src="assets/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main class="app-shell">
+
+    <!-- ======================================================
+         SECTION 1: ROYAL PALACE GATE COVER & HERO REVEAL
+         ====================================================== -->
+    <section class="hero-stage" id="home">
+      <div class="cover-overlay" id="coverOverlay">
+        <div class="cover-top">
+          <div class="royal-monogram">R&F</div>
+          <p class="eyebrow-royal">The Royal Wedding of</p>
+          <h1 class="couple-script">Rania & Fajar</h1>
+          <div class="wedding-date-royal">25 · 04 · 2027</div>
+        </div>
+
+        <div class="cover-guest-card">
+          <p class="guest-prefix">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+          <p class="guest-name" id="coverGuestName">Tamu Undangan</p>
+          <button class="btn-royal" id="openBtn" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            Buka Undangan
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-revealed">
+        <div class="hero-title-group" id="heroTitleGroup">
+          <p class="eyebrow-royal">The Wedding Celebration of</p>
+          <h2 class="couple-script">Rania & Fajar</h2>
+          <div class="hero-date-pill">Minggu, 25 April 2027</div>
+        </div>
+
+        <a href="#ayat" class="scroll-cue" id="scrollCue">
+          <div class="scroll-mouse">
+            <div class="scroll-dot"></div>
+          </div>
+          <span>Scroll ke Bawah</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 2: AYAT PEMBUKA (ROYAL EMERALD ARCH)
+         ====================================================== -->
+    <section class="inv-section on-emerald" id="ayat">
+      <div class="quote-arch-card reveal-bloom">
+        <img src="assets/floral-top.png" alt="" class="floral-ornament" style="margin-bottom: 14px;" />
+        <p class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+        <p class="quote-text">
+          “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”
+        </p>
+        <div class="gold-divider">
+          <span class="line"></span>
+          <span class="crest-dot"></span>
+          <span class="line"></span>
+        </div>
+        <span class="quote-ref">QS. Ar-Rum : 21</span>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 3: PROFIL MEMPELAI
+         ====================================================== -->
+    <section class="inv-section" id="mempelai">
+      <div class="section-head head-banner-ivory reveal-up">
+        <p class="section-kicker">Assalamu’alaikum Wr. Wb.</p>
+        <h2 class="section-title">Mempelai Berbahagia</h2>
+        <div class="gold-divider">
+          <span class="line"></span>
+          <span class="crest-dot"></span>
+          <span class="line"></span>
+        </div>
+        <p class="section-desc">
+          Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan resepsi pernikahan putra-putri kami:
+        </p>
+      </div>
+
+      <div class="couple-wrapper">
+        <article class="royal-card-ivory person-card reveal-left">
+          <div class="arch-frame">
+            <div class="arch-inner">
+              <img
+                class="arch-photo"
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80"
+                alt="Rania Putri Azzahra"
+                loading="lazy"
+              />
+              <div class="arch-monogram-view">
+                <span class="arch-monogram-letter">R</span>
+                <span class="arch-monogram-role">The Bride</span>
+              </div>
+            </div>
+            <img src="assets/floral-bottom.png" alt="" class="arch-floral-accent" />
+          </div>
+          <p class="person-role">Mempelai Wanita</p>
+          <h3 class="person-name">Rania Putri Azzahra, S.Pd.</h3>
+          <p class="person-parents">
+            Putri Pertama dari<br />
+            <strong>Bpk. Hendra Wijaya & Ibu Siti Aminah</strong>
+          </p>
+          <a href="#mempelai" class="ig-pill" onclick="event.preventDefault(); showToast('@rania.azzahra')">@rania.azzahra</a>
+        </article>
+
+        <div class="ampersand-crest reveal-bloom">&</div>
+
+        <article class="royal-card-ivory person-card reveal-right">
+          <div class="arch-frame">
+            <div class="arch-inner">
+              <img
+                class="arch-photo"
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80"
+                alt="Fajar Pratama"
+                loading="lazy"
+              />
+              <div class="arch-monogram-view">
+                <span class="arch-monogram-letter">F</span>
+                <span class="arch-monogram-role">The Groom</span>
+              </div>
+            </div>
+            <img src="assets/floral-bottom.png" alt="" class="arch-floral-accent" style="animation-delay: -3.2s;" />
+          </div>
+          <p class="person-role">Mempelai Pria</p>
+          <h3 class="person-name">Fajar Pratama, S.Kom.</h3>
+          <p class="person-parents">
+            Putra Kedua dari<br />
+            <strong>Bpk. Bambang Sutrisno & Ibu Ratna Dewi</strong>
+          </p>
+          <a href="#mempelai" class="ig-pill" onclick="event.preventDefault(); showToast('@fajar.pratama')">@fajar.pratama</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 4: COUNTDOWN, AKAD/RESEPSI & DRESS CODE
+         ====================================================== -->
+    <section class="inv-section on-emerald" id="acara">
+      <div class="section-head head-banner-emerald reveal-up">
+        <p class="section-kicker">Save The Date</p>
+        <h2 class="section-title">Rangkaian Acara</h2>
+        <div class="gold-divider">
+          <span class="line"></span>
+          <span class="crest-dot"></span>
+          <span class="line"></span>
+        </div>
+        <p class="section-desc">
+          Menghitung hari menuju momen sakral yang Insya Allah akan dilaksanakan pada:
+        </p>
+      </div>
+
+      <div class="countdown-grid reveal-up">
+        <div class="cd-box">
+          <div class="cd-num" id="cdDays">00</div>
+          <div class="cd-label">Hari</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdHours">00</div>
+          <div class="cd-label">Jam</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdMinutes">00</div>
+          <div class="cd-label">Menit</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdSeconds">00</div>
+          <div class="cd-label">Detik</div>
+        </div>
+      </div>
+
+      <div class="event-stack">
+        <article class="royal-card-ivory event-card reveal-3d">
+          <span class="event-badge">Acara Pertama</span>
+          <h3 class="event-title">Akad Nikah</h3>
+          <p class="event-meta">Minggu, 25 April 2027</p>
+          <p class="event-time">Pukul 08.00 – 10.00 WIB</p>
+          <p class="event-venue">
+            <strong>Masjid Agung Al-Ikhlas</strong><br />
+            Jl. Cipete Raya No. 18, Jakarta Selatan
+          </p>
+          <div class="event-actions">
+            <a class="btn-sage" target="_blank" rel="noopener" href="https://maps.google.com/?q=Masjid+Agung+Al-Ikhlas+Jakarta+Selatan">
+              Lihat Google Maps
+            </a>
+            <a class="btn-outline-gold" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Rania+%26+Fajar&dates=20270425T010000Z/20270425T030000Z&location=Masjid+Agung+Al-Ikhlas+Jakarta+Selatan">
+              Simpan Kalender
+            </a>
+          </div>
+        </article>
+
+        <article class="royal-card-ivory event-card reveal-3d" style="transition-delay: 0.1s;">
+          <span class="event-badge">Acara Kedua</span>
+          <h3 class="event-title">Resepsi Pernikahan</h3>
+          <p class="event-meta">Minggu, 25 April 2027</p>
+          <p class="event-time">Pukul 11.00 – 15.00 WIB</p>
+          <p class="event-venue">
+            <strong>Balai Kartini Ballroom</strong><br />
+            Jl. Jenderal Gatot Subroto Kav. 37, Jakarta Selatan
+          </p>
+          <div class="event-actions">
+            <a class="btn-sage" target="_blank" rel="noopener" href="https://maps.google.com/?q=Balai+Kartini+Jakarta+Selatan">
+              Lihat Google Maps
+            </a>
+            <a class="btn-outline-gold" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Pernikahan+Rania+%26+Fajar&dates=20270425T040000Z/20270425T080000Z&location=Balai+Kartini+Ballroom+Jakarta+Selatan">
+              Simpan Kalender
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="royal-card-emerald dresscode-card reveal-up">
+        <p class="dresscode-title">Dress Code</p>
+        <p class="section-desc" style="margin-top: 6px;">
+          Merupakan kehormatan bagi kami apabila Bapak/Ibu berkenan mengenakan busana bernuansa berikut:
+        </p>
+        <div class="swatch-row">
+          <div class="swatch-item">
+            <span class="swatch-dot" style="background: #FAF8F3;"></span>
+            <span class="swatch-name">Ivory</span>
+          </div>
+          <div class="swatch-item">
+            <span class="swatch-dot" style="background: #9DB095;"></span>
+            <span class="swatch-name">Soft Sage</span>
+          </div>
+          <div class="swatch-item">
+            <span class="swatch-dot" style="background: #2C4130;"></span>
+            <span class="swatch-name">Emerald</span>
+          </div>
+          <div class="swatch-item">
+            <span class="swatch-dot" style="background: #C7A86D;"></span>
+            <span class="swatch-name">Champagne</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 5: KISAH CINTA
+         ====================================================== -->
+    <section class="inv-section" id="story">
+      <div class="section-head head-banner-ivory reveal-up">
+        <p class="section-kicker">Our Journey</p>
+        <h2 class="section-title">Kisah Cinta</h2>
+        <div class="gold-divider">
+          <span class="line"></span>
+          <span class="crest-dot"></span>
+          <span class="line"></span>
+        </div>
+      </div>
+
+      <div class="timeline-container" id="timelineContainer">
+        <div class="timeline-track">
+          <div class="timeline-fill" id="timelineFill"></div>
+        </div>
+
+        <div class="story-item reveal-left">
+          <span class="story-node"></span>
+          <div class="royal-card-ivory story-card">
+            <span class="story-year">Oktober 2022</span>
+            <h3 class="story-heading">Pertemuan Pertama</h3>
+            <p class="story-body">
+              Berawal dari sebuah pertemuan sederhana di acara seminar pendidikan & teknologi, obrolan singkat yang hangat perlahan menumbuhkan rasa nyaman di antara kami.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-item reveal-right">
+          <span class="story-node"></span>
+          <div class="royal-card-ivory story-card">
+            <span class="story-year">Agustus 2024</span>
+            <h3 class="story-heading">Melangkah Serius</h3>
+            <p class="story-body">
+              Setelah saling mengenal keluarga dan melewati banyak cerita bersama, kami memantapkan hati untuk melangkah ke jenjang yang lebih serius dalam ikatan khitbah.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-item reveal-left">
+          <span class="story-node"></span>
+          <div class="royal-card-ivory story-card">
+            <span class="story-year">April 2027</span>
+            <h3 class="story-heading">Menuju Pelaminan</h3>
+            <p class="story-body">
+              Atas izin Allah SWT dan restu kedua orang tua, kami siap mengikat janji suci untuk membangun rumah tangga yang sakinah, mawaddah, warahmah.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 6: GALERI FOTO / DOA & HARAPAN
+         ====================================================== -->
+    <section class="inv-section" id="galeri">
+      <div class="section-head head-banner-ivory reveal-up">
+        <p class="section-kicker" id="galleryKicker">Captured Moments</p>
+        <h2 class="section-title" id="galleryTitle">Galeri Bahagia</h2>
+        <div class="gold-divider">
+          <span class="line"></span>
+          <span class="crest-dot"></span>
+          <span class="line"></span>
+        </div>
+      </div>
+
+      <div class="gallery-photo-wrap">
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-item arch-top reveal-up" data-index="0">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Momen 1" loading="lazy" />
+          </div>
+          <div class="gallery-item arch-top reveal-up" data-index="1" style="transition-delay: 0.1s;">
+            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80" alt="Momen 2" loading="lazy" />
+          </div>
+          <div class="gallery-item wide-span reveal-bloom" data-index="2">
+            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=960&q=80" alt="Momen 3" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal-up" data-index="3">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80" alt="Momen 4" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal-up" data-index="4" style="transition-delay: 0.1s;">
+            <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80" alt="Momen 5" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="doa-mode-panel reveal-bloom">
+        <img src="assets/floral-top.png" alt="" class="floral-ornament" style="margin-bottom: 16px;" />
+        <p class="doa-arabic">
+          بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+        </p>
+        <p class="doa-translation">
+          “Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, serta mengumpulkan kalian berdua dalam kebaikan.”
+        </p>
+        <p class="person-role" style="margin-top: 14px;">HR. Abu Dawud</p>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 7: WEDDING GIFT
+         ====================================================== -->
+    <section class="inv-section on-emerald" id="gift">
+      <div class="royal-card-emerald reveal-up">
+        <div class="section-head" style="margin-bottom: 20px;">
+          <p class="section-kicker">Wedding Gift</p>
+          <h2 class="section-title">Tanda Kasih</h2>
+          <div class="gold-divider">
+            <span class="line"></span>
+            <span class="crest-dot"></span>
+            <span class="line"></span>
+          </div>
+          <p class="section-desc">
+            Doa restu Bapak/Ibu merupakan karunia terindah bagi kami. Namun apabila ingin memberikan tanda kasih secara digital, silakan klik tombol di bawah ini.
+          </p>
+        </div>
+
+        <div class="gift-trigger-wrap">
+          <button class="btn-gift-toggle" id="giftToggleBtn" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 12 20 22 4 22 4 12"></polyline>
+              <rect x="2" y="7" width="20" height="5"></rect>
+              <line x1="12" y1="22" x2="12" y2="7"></line>
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+            </svg>
+            <span id="giftToggleText">Amplop Digital</span>
+          </button>
+
+          <div class="gift-drawer" id="giftDrawer">
+            <div class="bank-card">
+              <div class="bank-top">
+                <span class="bank-name">BANK BCA</span>
+                <span class="bank-chip"></span>
+              </div>
+              <p class="bank-number">7310 2849 11</p>
+              <p class="bank-holder">a.n. Rania Putri Azzahra</p>
+              <button class="btn-copy" type="button" onclick="copyRekening('7310284911', 'No. Rekening BCA')">
+                Salin Nomor Rekening
+              </button>
+            </div>
+
+            <div class="bank-card">
+              <div class="bank-top">
+                <span class="bank-name">BANK MANDIRI</span>
+                <span class="bank-chip"></span>
+              </div>
+              <p class="bank-number">1270 0098 4412 5</p>
+              <p class="bank-holder">a.n. Fajar Pratama</p>
+              <button class="btn-copy" type="button" onclick="copyRekening('1270009844125', 'No. Rekening Mandiri')">
+                Salin Nomor Rekening
+              </button>
+            </div>
+
+            <div class="bank-card" style="margin-bottom: 0;">
+              <div class="bank-top" style="margin-bottom: 8px;">
+                <span class="bank-name" style="font-size: 14px;">Kirim Kado Fisik</span>
+              </div>
+              <p class="bank-holder" style="margin-bottom: 12px; line-height: 1.6;">
+                Jl. Kemang Selatan VIII No. 12, Jakarta Selatan 12730 (a.n. Rania Putri Azzahra)
+              </p>
+              <button class="btn-copy" type="button" onclick="copyRekening('Jl. Kemang Selatan VIII No. 12, Jakarta Selatan 12730', 'Alamat Kado')">
+                Salin Alamat
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 8: RSVP & UCAPAN
+         ====================================================== -->
+    <section class="inv-section" id="ucapan">
+      <div class="section-head head-banner-ivory reveal-up">
+        <p class="section-kicker">Wishes & Confirmation</p>
+        <h2 class="section-title">Ucapan & RSVP</h2>
+        <div class="gold-divider">
+          <span class="line"></span>
+          <span class="crest-dot"></span>
+          <span class="line"></span>
+        </div>
+      </div>
+
+      <div class="rsvp-stats reveal-up">
+        <div class="stat-pill">
+          <div class="stat-count" id="countHadir">0</div>
+          <div class="stat-label">Hadir</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-count" id="countTidak">0</div>
+          <div class="stat-label">Tidak Hadir</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-count" id="countRagu">0</div>
+          <div class="stat-label">Masih Ragu</div>
+        </div>
+      </div>
+
+      <form class="royal-card-ivory rsvp-form-card reveal-up" id="rsvpForm">
+        <div class="form-group">
+          <label class="form-label" for="inputName">Nama Lengkap</label>
+          <input class="form-input" id="inputName" type="text" placeholder="Tuliskan nama Anda..." required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputStatus">Konfirmasi Kehadiran</label>
+          <select class="form-select" id="inputStatus">
+            <option value="Hadir">Insya Allah Hadir</option>
+            <option value="Tidak Hadir">Maaf, Belum Bisa Hadir</option>
+            <option value="Masih Ragu">Masih Ragu</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputWish">Ucapan & Doa</label>
+          <textarea class="form-textarea" id="inputWish" placeholder="Tulis doa terbaik untuk Rania & Fajar..." required></textarea>
+        </div>
+        <button class="btn-royal" type="submit" style="margin-top: 4px;">
+          Kirim Ucapan
+        </button>
+      </form>
+
+      <div class="wish-list" id="wishList"></div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 9: PENUTUP & WATERMARK ABDYSETYO DIGITAL
+         ====================================================== -->
+    <section class="inv-section on-emerald closing-section">
+      <div class="royal-card-emerald reveal-up">
+        <p class="section-kicker">Terima Kasih</p>
+        <p class="section-desc" style="margin-top: 8px;">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+        </p>
+        <p class="closing-names">Rania & Fajar</p>
+        <p style="font-size: 12px; color: rgba(246, 243, 235, 0.82); letter-spacing: 0.6px;">
+          Keluarga Besar Bpk. Hendra Wijaya & Bpk. Bambang Sutrisno
+        </p>
+
+        <img src="assets/floral-bottom.png" alt="" class="floral-ornament bottom-sway" style="margin-top: 22px; max-width: 230px;" />
+
+        <div class="brand-footer">
+          Digital Invitation by <strong>AbdySetyo Digital</strong>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Glassmorphism Bottom Navigation -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi Undangan">
+    <a class="nav-link active" href="#home" data-section="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Home</span>
+    </a>
+    <a class="nav-link" href="#mempelai" data-section="mempelai">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Mempelai</span>
+    </a>
+    <a class="nav-link" href="#acara" data-section="acara">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Acara</span>
+    </a>
+    <a class="nav-link" href="#galeri" data-section="galeri">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span id="navGalleryLabel">Galeri</span>
+    </a>
+    <a class="nav-link" href="#gift" data-section="gift">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
+      <span>Gift</span>
+    </a>
+    <a class="nav-link" href="#ucapan" data-section="ucapan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Ucapan</span>
+    </a>
+  </nav>
+
+  <!-- Gallery Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" aria-label="Tutup">×</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Sebelumnya" onclick="event.stopPropagation(); stepLightbox(-1)">‹</button>
+    <img id="lightboxImg" src="" alt="Preview Galeri" onclick="event.stopPropagation()" />
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Berikutnya" onclick="event.stopPropagation(); stepLightbox(1)">›</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ============================================================
+       1. PRELOADER CURTAIN
+       ============================================================ */
+    const preloader = document.getElementById('preloader');
+    const introVideo = document.getElementById('introVideo');
+
+    let preloaderDismissed = false;
+    function hidePreloader() {
+      if (preloaderDismissed) return;
+      preloaderDismissed = true;
+      preloader.classList.add('done');
+    }
+
+    introVideo.addEventListener('loadeddata', hidePreloader, { once: true });
+    window.addEventListener('load', () => setTimeout(hidePreloader, 450));
+    setTimeout(hidePreloader, 1800);
+
+    /* ============================================================
+       2. DYNAMIC GUEST NAME (?to=Nama+Tamu)
+       ============================================================ */
+    (function initGuestName() {
+      const params = new URLSearchParams(window.location.search);
+      const guest = params.get('to');
+      if (guest && guest.trim()) {
+        const cleanGuest = guest.trim();
+        document.getElementById('coverGuestName').textContent = cleanGuest;
+        const nameInput = document.getElementById('inputName');
+        if (nameInput) nameInput.value = cleanGuest;
+      }
+    })();
+
+    /* ============================================================
+       3. DUAL-AUDIO CINEMATIC ENGINE (INTRO -> CROSSFADE -> MAIN)
+       ============================================================ */
+    const introAudio = document.getElementById('introAudio');
+    const bgAudio = document.getElementById('bgAudio');
+    const musicBtn = document.getElementById('musicBtn');
+
+    const INTRO_TARGET_VOL = 0.85;
+    const MAIN_TARGET_VOL = 0.70;
+
+    let isMusicPlaying = false;
+    let userMuted = false;
+    let introAudioFailed = false;
+    let mainAudioStarted = false;
+    let wasPlayingBeforeHide = false;
+    const activeFades = new Map();
+
+    function fadeVolume(audioEl, targetVol, durationMs, onComplete) {
+      if (activeFades.has(audioEl)) {
+        cancelAnimationFrame(activeFades.get(audioEl));
+        activeFades.delete(audioEl);
+      }
+
+      const startVol = Math.max(0, Math.min(1, audioEl.volume));
+      const clampedTarget = Math.max(0, Math.min(1, targetVol));
+      const startTime = performance.now();
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const t = durationMs > 0 ? Math.min(1, elapsed / durationMs) : 1;
+        // Smooth ease-in-out curve
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        audioEl.volume = Math.max(0, Math.min(1, startVol + (clampedTarget - startVol) * eased));
+
+        if (t < 1) {
+          activeFades.set(audioEl, requestAnimationFrame(tick));
+        } else {
+          activeFades.delete(audioEl);
+          if (onComplete) onComplete();
+        }
+      }
+
+      activeFades.set(audioEl, requestAnimationFrame(tick));
+    }
+
+    function cancelAllFades() {
+      activeFades.forEach((rafId) => cancelAnimationFrame(rafId));
+      activeFades.clear();
+    }
+
+    function startMainTrack(fadeMs = 1600) {
+      if (userMuted || mainAudioStarted) return;
+      mainAudioStarted = true;
+      bgAudio.muted = false;
+      bgAudio.volume = 0;
+
+      bgAudio.play()
+        .then(() => {
+          isMusicPlaying = true;
+          musicBtn.classList.add('playing');
+          fadeVolume(bgAudio, MAIN_TARGET_VOL, fadeMs);
+        })
+        .catch(() => {
+          mainAudioStarted = false;
+          isMusicPlaying = false;
+          musicBtn.classList.remove('playing');
+        });
+    }
+
+    function startIntroAudioAndUnlockMain() {
+      if (userMuted) return;
+
+      // Pre-unlock main audio inside direct user tap (prevents Safari/iOS block later)
+      bgAudio.muted = true;
+      bgAudio.volume = 0;
+      const unlockPromise = bgAudio.play();
+      if (unlockPromise !== undefined) {
+        unlockPromise
+          .then(() => {
+            if (!mainAudioStarted) {
+              bgAudio.pause();
+              bgAudio.currentTime = 0;
+            }
+            bgAudio.muted = false;
+          })
+          .catch(() => {
+            bgAudio.muted = false;
+          });
+      }
+
+      // Start Track 1 (Gate Opening Intro Audio)
+      introAudio.currentTime = 0;
+      introAudio.volume = 0;
+      const introPromise = introAudio.play();
+      if (introPromise !== undefined) {
+        introPromise
+          .then(() => {
+            isMusicPlaying = true;
+            musicBtn.classList.add('playing');
+            fadeVolume(introAudio, INTRO_TARGET_VOL, 650);
+          })
+          .catch(() => {
+            // Fallback: if assets/intro-music.mp3 is missing, immediately play main music
+            introAudioFailed = true;
+            startMainTrack(1400);
+          });
+      }
+    }
+
+    function crossfadeToMainMusic() {
+      if (userMuted) {
+        cancelAllFades();
+        introAudio.pause();
+        return;
+      }
+
+      // Fade out intro track smoothly while fading in main track
+      if (!introAudio.paused && !introAudioFailed) {
+        fadeVolume(introAudio, 0, 1200, () => {
+          introAudio.pause();
+          introAudio.currentTime = 0;
+        });
+      }
+      startMainTrack(1600);
+    }
+
+    // If intro track finishes naturally before crossfade trigger, transition smoothly
+    introAudio.addEventListener('ended', () => {
+      if (isOpened && !userMuted && !mainAudioStarted) {
+        startMainTrack(1200);
+      }
+    });
+
+    introAudio.addEventListener('error', () => {
+      introAudioFailed = true;
+      if (isOpened && !userMuted && !mainAudioStarted) {
+        startMainTrack(1400);
+      }
+    });
+
+    // Music Disc Button Control (Handles Both Intro & Main Tracks)
+    musicBtn.addEventListener('click', () => {
+      if (isMusicPlaying) {
+        userMuted = true;
+        isMusicPlaying = false;
+        cancelAllFades();
+        introAudio.pause();
+        bgAudio.pause();
+        musicBtn.classList.remove('playing');
+        showToast('Musik dijeda');
+      } else {
+        userMuted = false;
+        const useIntro = !hasCrossfaded && !introAudioFailed && !introAudio.ended && !mainAudioStarted;
+        const targetTrack = useIntro ? introAudio : bgAudio;
+        const targetVol = useIntro ? INTRO_TARGET_VOL : MAIN_TARGET_VOL;
+
+        targetTrack.muted = false;
+        targetTrack.volume = 0;
+        targetTrack.play()
+          .then(() => {
+            if (!useIntro) mainAudioStarted = true;
+            isMusicPlaying = true;
+            musicBtn.classList.add('playing');
+            fadeVolume(targetTrack, targetVol, 700);
+            showToast('Musik diputar');
+          })
+          .catch(() => {
+            showToast('Taruh assets/intro-music.mp3 & assets/music.mp3');
+          });
+      }
+    });
+
+    // Auto-Pause when guest switches apps (e.g., WhatsApp) or locks phone screen
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (isMusicPlaying) {
+          wasPlayingBeforeHide = true;
+          cancelAllFades();
+          introAudio.pause();
+          bgAudio.pause();
+          isMusicPlaying = false;
+          musicBtn.classList.remove('playing');
+        }
+      } else {
+        if (wasPlayingBeforeHide && !userMuted && isOpened) {
+          wasPlayingBeforeHide = false;
+          const useIntro = !hasCrossfaded && !introAudioFailed && !introAudio.ended && !mainAudioStarted;
+          const targetTrack = useIntro ? introAudio : bgAudio;
+          const targetVol = useIntro ? INTRO_TARGET_VOL : MAIN_TARGET_VOL;
+          targetTrack.volume = 0;
+          targetTrack.play()
+            .then(() => {
+              isMusicPlaying = true;
+              musicBtn.classList.add('playing');
+              fadeVolume(targetTrack, targetVol, 600);
+            })
+            .catch(() => {});
+        }
+      }
+    });
+
+    /* ============================================================
+       4. SEAMLESS INTRO GATE -> ROCK-SOLID LIVING PALACE COURTYARD
+       ============================================================ */
+    const openBtn = document.getElementById('openBtn');
+    const coverOverlay = document.getElementById('coverOverlay');
+    const sunBloomFlash = document.getElementById('sunBloomFlash');
+    const sunbeamLayer = document.getElementById('sunbeamLayer');
+    const foliageBack = document.getElementById('foliageBack');
+    const foliageFront = document.getElementById('foliageFront');
+    const stageScrim = document.getElementById('stageScrim');
+    const heroTitleGroup = document.getElementById('heroTitleGroup');
+    const scrollCue = document.getElementById('scrollCue');
+    const topControls = document.getElementById('topControls');
+    const bottomNav = document.getElementById('bottomNav');
+    const scrollProgress = document.getElementById('scrollProgress');
+
+    let isOpened = false;
+    let hasCrossfaded = false;
+    let fallbackCrossfadeTimer = null;
+
+    function unlockExperience() {
+      document.body.classList.remove('locked');
+      scrollCue.classList.add('visible');
+      topControls.classList.add('visible');
+      bottomNav.classList.add('visible');
+      scrollProgress.classList.add('visible');
+    }
+
+    function startSeamlessBridge() {
+      if (hasCrossfaded) return;
+      hasCrossfaded = true;
+      clearTimeout(fallbackCrossfadeTimer);
+
+      // Reveal living foliage layers & sunlit rays behind/around the archway
+      sunbeamLayer.classList.add('live');
+      foliageBack.classList.add('live');
+      foliageFront.classList.add('live');
+
+      // Soft golden sun-bloom bridges the gate video cleanly into crisp bg-palace.jpg
+      sunBloomFlash.classList.add('active');
+      introVideo.classList.add('fade-out');
+
+      // Smoothly crossfade Intro Audio -> Main Wedding Music
+      crossfadeToMainMusic();
+
+      setTimeout(() => {
+        sunBloomFlash.classList.remove('active');
+        heroTitleGroup.classList.add('bloom');
+      }, 420);
+
+      setTimeout(() => {
+        unlockExperience();
+      }, 900);
+
+      setTimeout(() => {
+        introVideo.pause();
+        introVideo.style.display = 'none';
+      }, 1350);
+    }
+
+    function monitorIntroFrame() {
+      if (!isOpened || hasCrossfaded) return;
+      if (introVideo.duration && Number.isFinite(introVideo.duration)) {
+        const remaining = introVideo.duration - introVideo.currentTime;
+        if (remaining <= 1.15) {
+          startSeamlessBridge();
+          return;
+        }
+      }
+      requestAnimationFrame(monitorIntroFrame);
+    }
+
+    openBtn.addEventListener('click', () => {
+      if (isOpened) return;
+      isOpened = true;
+
+      coverOverlay.classList.add('hidden-gate');
+      startIntroAudioAndUnlockMain();
+
+      introVideo.currentTime = 0;
+      const playPromise = introVideo.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          startSeamlessBridge();
+          unlockExperience();
+        });
+      }
+
+      requestAnimationFrame(monitorIntroFrame);
+
+      fallbackCrossfadeTimer = setTimeout(() => {
+        startSeamlessBridge();
+      }, 2850);
+
+      setTimeout(() => {
+        unlockExperience();
+      }, 4500);
+    });
+
+    introVideo.addEventListener('ended', () => {
+      startSeamlessBridge();
+      unlockExperience();
+    });
+
+    introVideo.addEventListener('error', () => {
+      if (isOpened) {
+        startSeamlessBridge();
+        unlockExperience();
+      }
+    });
+
+    /* ============================================================
+       5. BUTTER-SMOOTH AUTO-SCROLL (ZERO JITTER / ANTI-SHAKE)
+       ============================================================ */
+    const autoScrollBtn = document.getElementById('autoScrollBtn');
+    let autoScrolling = false;
+    let autoScrollRaf = null;
+    let lastFrameTime = 0;
+    let autoScrollPos = 0;
+
+    function stopAutoScroll(silent) {
+      if (!autoScrolling) return;
+      autoScrolling = false;
+      document.documentElement.style.scrollBehavior = '';
+      autoScrollBtn.classList.remove('active');
+      if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+      if (!silent) showToast('Auto-Scroll berhenti');
+    }
+
+    function stepAutoScroll(timestamp) {
+      if (!autoScrolling) return;
+      if (!lastFrameTime) lastFrameTime = timestamp;
+      const delta = Math.min(48, timestamp - lastFrameTime);
+      lastFrameTime = timestamp;
+
+      autoScrollPos += (delta / 1000) * 42;
+      window.scrollTo(0, autoScrollPos);
+
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (autoScrollPos >= maxScroll - 1) {
+        stopAutoScroll(true);
+        showToast('Selesai menampilkan seluruh undangan');
+        return;
+      }
+      autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+    }
+
+    autoScrollBtn.addEventListener('click', () => {
+      if (autoScrolling) {
+        stopAutoScroll(false);
+      } else {
+        autoScrolling = true;
+        lastFrameTime = 0;
+        autoScrollPos = window.scrollY;
+        document.documentElement.style.scrollBehavior = 'auto';
+        autoScrollBtn.classList.add('active');
+        showToast('Mode Auto-Scroll aktif (sentuh layar untuk jeda)');
+        autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+      }
+    });
+
+    window.addEventListener('wheel', () => stopAutoScroll(true), { passive: true });
+    window.addEventListener('touchstart', (e) => {
+      if (!e.target.closest('#autoScrollBtn')) stopAutoScroll(true);
+    }, { passive: true });
+
+    /* ============================================================
+       6. SIGNATURE TOGGLE: MODE DENGAN FOTO / TANPA FOTO
+       ============================================================ */
+    const modeToggleBtn = document.getElementById('modeToggleBtn');
+    const modeToggleLabel = document.getElementById('modeToggleLabel');
+    const galleryKicker = document.getElementById('galleryKicker');
+    const galleryTitle = document.getElementById('galleryTitle');
+    const navGalleryLabel = document.getElementById('navGalleryLabel');
+
+    modeToggleBtn.addEventListener('click', () => {
+      const noPhoto = document.body.classList.toggle('no-photo-mode');
+      if (noPhoto) {
+        modeToggleLabel.textContent = 'Tanpa Foto';
+        galleryKicker.textContent = 'Prayer & Blessings';
+        galleryTitle.textContent = 'Doa & Harapan';
+        navGalleryLabel.textContent = 'Doa';
+        showToast('Beralih ke Mode Elegan Tanpa Foto');
+      } else {
+        modeToggleLabel.textContent = 'Dengan Foto';
+        galleryKicker.textContent = 'Captured Moments';
+        galleryTitle.textContent = 'Galeri Bahagia';
+        navGalleryLabel.textContent = 'Galeri';
+        showToast('Beralih ke Mode Dengan Foto');
+      }
+    });
+
+    /* ============================================================
+       7. LIVE COUNTDOWN (25 APRIL 2027, 08:00 WIB)
+       ============================================================ */
+    const targetDate = new Date('2027-04-25T08:00:00+07:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ============================================================
+       8. SCROLL REVEALS, PROGRESS BAR, TIMELINE & ACTIVE NAV
+       ============================================================ */
+    const revealEls = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-bloom, .reveal-3d');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.13, rootMargin: '0px 0px -26px 0px' });
+
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    const progressBar = document.getElementById('scrollProgressBar');
+    const timelineContainer = document.getElementById('timelineContainer');
+    const timelineFill = document.getElementById('timelineFill');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const trackedSections = ['home', 'mempelai', 'acara', 'galeri', 'gift', 'ucapan']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = pct + '%';
+
+      stageScrim.classList.toggle('scrolled', scrollTop > window.innerHeight * 0.3);
+
+      if (timelineContainer && timelineFill) {
+        const rect = timelineContainer.getBoundingClientRect();
+        const winH = window.innerHeight;
+        const progress = (winH * 0.68 - rect.top) / rect.height;
+        const clamped = Math.max(0, Math.min(1, progress));
+        timelineFill.style.height = (clamped * 100) + '%';
+      }
+
+      let currentId = 'home';
+      trackedSections.forEach((sec) => {
+        if (window.scrollY >= sec.offsetTop - 220) {
+          currentId = sec.id;
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.dataset.section === currentId);
+      });
+    }, { passive: true });
+
+    /* ============================================================
+       9. WEDDING GIFT DRAWER & CLIPBOARD COPY
+       ============================================================ */
+    const giftToggleBtn = document.getElementById('giftToggleBtn');
+    const giftDrawer = document.getElementById('giftDrawer');
+    const giftToggleText = document.getElementById('giftToggleText');
+
+    giftToggleBtn.addEventListener('click', () => {
+      const isOpen = giftDrawer.classList.toggle('open');
+      giftToggleText.textContent = isOpen ? 'Tutup Amplop' : 'Amplop Digital';
+    });
+
+    function copyRekening(value, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value)
+          .then(() => showToast(label + ' berhasil disalin'))
+          .catch(() => fallbackCopy(value, label));
+      } else {
+        fallbackCopy(value, label);
+      }
+    }
+
+    function fallbackCopy(value, label) {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(label + ' berhasil disalin');
+    }
+
+    /* ============================================================
+       10. RSVP & UCAPAN
+       ============================================================ */
+    const STORAGE_KEY = 'abdysetyo_royal_palace_v2';
+    const defaultWishes = [
+      {
+        name: 'Nadia & Dimas',
+        status: 'Hadir',
+        msg: 'MasyaAllah, selamat ya Rania & Fajar! Semoga lancar sampai hari H dan jadi keluarga sakinah mawaddah warahmah.',
+        time: 'Baru saja'
+      },
+      {
+        name: 'Arip Hidayat',
+        status: 'Hadir',
+        msg: 'Barakallahu lakuma bro Fajar & Rania! InsyaAllah siap merapat ke Balai Kartini bareng temen-temen.',
+        time: '2 jam yang lalu'
+      },
+      {
+        name: 'Siti Rahmawati',
+        status: 'Masih Ragu',
+        msg: 'Selamat menempuh hidup baru Rania cantik! Semoga selalu diberkahi kebahagiaan sampai menua bersama.',
+        time: 'Kemarin'
+      }
+    ];
+
+    function loadWishes() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) && saved.length ? saved : defaultWishes;
+      } catch {
+        return defaultWishes;
+      }
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function getInitial(name) {
+      const clean = (name || 'T').trim();
+      return clean.charAt(0).toUpperCase();
+    }
+
+    function renderWishes() {
+      const wishes = loadWishes();
+      const listEl = document.getElementById('wishList');
+
+      let hadir = 0, tidak = 0, ragu = 0;
+      wishes.forEach((w) => {
+        if (w.status === 'Hadir') hadir++;
+        else if (w.status === 'Tidak Hadir') tidak++;
+        else ragu++;
+      });
+
+      document.getElementById('countHadir').textContent = hadir;
+      document.getElementById('countTidak').textContent = tidak;
+      document.getElementById('countRagu').textContent = ragu;
+
+      listEl.innerHTML = wishes.map((w) => {
+        const badgeCls = w.status === 'Hadir'
+          ? 'badge-hadir'
+          : w.status === 'Tidak Hadir' ? 'badge-tidak' : 'badge-ragu';
+        return `
+          <div class="wish-item">
+            <div class="wish-header">
+              <div class="wish-author-wrap">
+                <span class="wish-avatar">${escapeHTML(getInitial(w.name))}</span>
+                <span class="wish-author">${escapeHTML(w.name)}</span>
+              </div>
+              <span class="wish-badge ${badgeCls}">${escapeHTML(w.status)}</span>
+            </div>
+            <p class="wish-msg">${escapeHTML(w.msg)}</p>
+            <p class="wish-time">${escapeHTML(w.time || 'Baru saja')}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inputName').value.trim();
+      const status = document.getElementById('inputStatus').value;
+      const msg = document.getElementById('inputWish').value.trim();
+      if (!name || !msg) return;
+
+      const wishes = loadWishes();
+      wishes.unshift({ name, status, msg, time: 'Baru saja' });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+
+      document.getElementById('inputWish').value = '';
+      renderWishes();
+      showToast('Terima kasih atas doa & konfirmasinya!');
+    });
+
+    renderWishes();
+
+    /* ============================================================
+       11. GALLERY LIGHTBOX WITH NEXT / PREV
+       ============================================================ */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const galleryItems = Array.from(document.querySelectorAll('#galleryGrid .gallery-item'));
+    const gallerySrcs = galleryItems.map((item) => item.querySelector('img').src);
+    let activeGalleryIdx = 0;
+
+    galleryItems.forEach((item, idx) => {
+      item.addEventListener('click', () => {
+        activeGalleryIdx = idx;
+        lightboxImg.src = gallerySrcs[activeGalleryIdx];
+        lightbox.classList.add('open');
+      });
+    });
+
+    function stepLightbox(dir) {
+      activeGalleryIdx = (activeGalleryIdx + dir + gallerySrcs.length) % gallerySrcs.length;
+      lightboxImg.src = gallerySrcs[activeGalleryIdx];
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+
+    /* ============================================================
+       12. TOAST HELPER
+       ============================================================ */
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    /* ============================================================
+       13. 10 ROYAL 3D BUTTERFLIES ENGINE (5 BACK + 5 FRONT LAYER)
+       ============================================================ */
+    (function initRoyalButterflies() {
+      const backLayer = document.getElementById('butterflyBack');
+      const frontLayer = document.getElementById('butterflyFront');
+
+      const palettes = [
+        { top: '#F7E7BE', mid: '#D5B26E', edge: '#9B7A3E', vein: '#FFF8E3', glow: 'rgba(232, 211, 162, 0.45)' },
+        { top: '#FFFFFF', mid: '#F4EFE4', edge: '#C9B182', vein: '#DFC793', glow: 'rgba(255, 252, 240, 0.5)' },
+        { top: '#F4F7F1', mid: '#C5D3BE', edge: '#B69960', vein: '#FFF9EA', glow: 'rgba(220, 232, 214, 0.45)' }
+      ];
+
+      function buildWingSVG(gradId, pal, mirrored) {
+        const flip = mirrored ? ' transform="translate(32,0) scale(-1,1)"' : '';
+        return `
+          <svg viewBox="0 0 32 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${pal.top}" stop-opacity="0.96"/>
+                <stop offset="62%" stop-color="${pal.mid}" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="${pal.edge}" stop-opacity="0.88"/>
+              </linearGradient>
+            </defs>
+            <g${flip}>
+              <path d="M31,30 C28,15 17,4 7,7 C1,9 0,19 7,26 C13,32 23,33 31,31 Z"
+                    fill="url(#${gradId})" stroke="${pal.edge}" stroke-width="0.9" />
+              <path d="M31,32 C22,33 11,36 8,44 C6,51 12,57 19,54 C25,51 29,42 31,34 Z"
+                    fill="url(#${gradId})" stroke="${pal.edge}" stroke-width="0.85" />
+              <path d="M27,26 C21,18 14,13 9,14" fill="none" stroke="${pal.vein}" stroke-width="0.8" stroke-linecap="round" opacity="0.72"/>
+              <path d="M27,37 C21,41 16,46 14,49" fill="none" stroke="${pal.vein}" stroke-width="0.75" stroke-linecap="round" opacity="0.65"/>
+              <circle cx="11" cy="15" r="1.4" fill="${pal.vein}" opacity="0.82"/>
+              <circle cx="15" cy="46" r="1.1" fill="${pal.vein}" opacity="0.72"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      const butterflies = [];
+      let stageW = Math.min(window.innerWidth, 440);
+      let stageH = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        stageW = Math.min(window.innerWidth, 440);
+        stageH = window.innerHeight;
+      });
+
+      const COUNT = 10;
+      for (let i = 0; i < COUNT; i++) {
+        const isFront = i >= 5;
+        const pal = palettes[i % palettes.length];
+        const size = isFront
+          ? (24 + (i % 3) * 6)
+          : (20 + (i % 4) * 5);
+
+        const el = document.createElement('div');
+        el.className = 'bf-entity';
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.opacity = isFront ? (0.78 + (i % 2) * 0.14) : (0.7 + (i % 3) * 0.1);
+
+        el.innerHTML = `
+          <div class="bf-rig" style="filter: drop-shadow(0 3px 6px ${pal.glow});">
+            <div class="bf-wing bf-wing-l">${buildWingSVG('bfL_' + i, pal, false)}</div>
+            <div class="bf-wing bf-wing-r">${buildWingSVG('bfR_' + i, pal, true)}</div>
+            <div class="bf-body"></div>
+          </div>
+        `;
+
+        (isFront ? frontLayer : backLayer).appendChild(el);
+
+        const startAngle = (i * 0.85 + Math.random() * 0.6) % (Math.PI * 2);
+        butterflies.push({
+          el,
+          wingL: el.querySelector('.bf-wing-l'),
+          wingR: el.querySelector('.bf-wing-r'),
+          size,
+          x: Math.random() * stageW,
+          y: Math.random() * stageH,
+          angle: startAngle,
+          speed: 26 + (i % 4) * 9 + Math.random() * 10,
+          wanderFreq: 0.45 + Math.random() * 0.55,
+          wanderAmp: 0.9 + Math.random() * 0.75,
+          wanderPhase: Math.random() * Math.PI * 2,
+          flapFreq: 6.2 + (i % 3) * 1.4 + Math.random() * 1.2,
+          flapPhase: Math.random() * Math.PI * 2,
+          glideFreq: 0.45 + Math.random() * 0.35,
+          glidePhase: Math.random() * Math.PI * 2
+        });
+      }
+
+      let prevTime = 0;
+      function animateButterflies(now) {
+        if (!prevTime) prevTime = now;
+        const dt = Math.min(0.05, (now - prevTime) / 1000);
+        prevTime = now;
+        const sec = now / 1000;
+
+        for (let i = 0; i < butterflies.length; i++) {
+          const b = butterflies[i];
+
+          const turn = Math.sin(sec * b.wanderFreq + b.wanderPhase) * b.wanderAmp;
+          b.angle += turn * dt;
+
+          const vx = Math.cos(b.angle) * b.speed;
+          const vy = Math.sin(b.angle) * b.speed - 4;
+          b.x += vx * dt;
+          b.y += vy * dt;
+
+          const pad = b.size + 18;
+          if (b.x < -pad) b.x = stageW + pad * 0.6;
+          if (b.x > stageW + pad) b.x = -pad * 0.6;
+          if (b.y < -pad) b.y = stageH + pad * 0.6;
+          if (b.y > stageH + pad) b.y = -pad * 0.6;
+
+          const glideMod = 0.55 + 0.45 * Math.sin(sec * b.glideFreq + b.glidePhase);
+          const rawFlap = (Math.sin(sec * b.flapFreq + b.flapPhase) + 1) * 0.5;
+          const wingDeg = 12 + rawFlap * (56 * glideMod + 14);
+          const headingDeg = (Math.atan2(vy, vx) * 180) / Math.PI + 90;
+
+          b.el.style.transform = `translate3d(${(b.x - b.size * 0.5).toFixed(1)}px, ${(b.y - b.size * 0.5).toFixed(1)}px, 0) rotate(${headingDeg.toFixed(1)}deg)`;
+          b.wingL.style.transform = `rotateY(${wingDeg.toFixed(1)}deg)`;
+          b.wingR.style.transform = `rotateY(${(-wingDeg).toFixed(1)}deg)`;
+        }
+
+        requestAnimationFrame(animateButterflies);
+      }
+
+      requestAnimationFrame(animateButterflies);
+    })();
+
+    /* ============================================================
+       14. GOLDEN SUN-DUST, PETALS & FOUNTAIN SHIMMER (60FPS CANVAS)
+       ============================================================ */
+    (function initAmbientCanvas() {
+      const canvas = document.getElementById('ambientCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      const particles = [];
+      const fountainGlints = [];
+
+      function resize() {
+        w = canvas.width = Math.min(window.innerWidth, 440);
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < 20; i++) {
+        const isGold = i % 3 !== 0;
+        particles.push({
+          isGold,
+          x: Math.random() * 440,
+          y: Math.random() * window.innerHeight,
+          r: isGold ? Math.random() * 2.1 + 1.1 : Math.random() * 3.3 + 2.0,
+          vy: isGold ? -(Math.random() * 0.22 + 0.06) : (Math.random() * 0.36 + 0.14),
+          vx: Math.random() * 0.24 - 0.12,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.015,
+          phase: Math.random() * Math.PI * 2,
+          alpha: Math.random() * 0.38 + 0.2
+        });
+      }
+
+      for (let i = 0; i < 14; i++) {
+        fountainGlints.push({
+          nx: 0.38 + Math.random() * 0.24,
+          ny: 0.54 + Math.random() * 0.26,
+          r: Math.random() * 1.7 + 0.9,
+          speed: 1.8 + Math.random() * 2.2,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      let t = 0;
+      function draw() {
+        t += 0.02;
+        ctx.clearRect(0, 0, w, h);
+
+        if (hasCrossfaded) {
+          for (let i = 0; i < fountainGlints.length; i++) {
+            const g = fountainGlints[i];
+            const glint = Math.pow(0.5 + 0.5 * Math.sin(t * g.speed + g.phase), 4);
+            if (glint < 0.08) continue;
+
+            const gx = g.nx * w;
+            const gy = g.ny * h + Math.sin(t + g.phase) * 2;
+            ctx.save();
+            ctx.globalAlpha = glint * 0.62;
+            ctx.fillStyle = '#FFFDF5';
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = '#F3DFAC';
+            ctx.beginPath();
+            ctx.arc(gx, gy, g.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y += p.vy;
+          p.x += Math.sin(t + p.phase) * 0.26 + p.vx;
+          p.angle += p.spin;
+
+          if (p.vy > 0 && p.y > h + 15) {
+            p.y = -15;
+            p.x = Math.random() * w;
+          } else if (p.vy < 0 && p.y < -15) {
+            p.y = h + 15;
+            p.x = Math.random() * w;
+          }
+          if (p.x > w + 15) p.x = -10;
+          if (p.x < -15) p.x = w + 10;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+
+          if (p.isGold) {
+            const twinkle = 0.45 + 0.55 * Math.sin(t * 1.7 + p.phase);
+            ctx.globalAlpha = p.alpha * twinkle;
+            ctx.shadowBlur = 7;
+            ctx.shadowColor = '#F3DFAC';
+            ctx.fillStyle = '#F5E4B8';
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.globalAlpha = p.alpha * 0.82;
+            ctx.fillStyle = '#FAF8F3';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r * 1.35, p.r * 0.68, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>
