@@ -3821,6 +3821,24 @@
       if (closingFamily && d.namaPanggilanGabungan) {
         closingFamily.textContent = `Keluarga Besar ${d.namaPanggilanGabungan}`;
       }
+      // 8. Foto Mempelai & Galeri (jika diisi di admin.html)
+      const ft = d.foto || {};
+      if (ft.wanita && personCards[0]) {
+        const imgW = personCards[0].querySelector('.arch-photo');
+        if (imgW) imgW.src = ft.wanita;
+      }
+      if (ft.pria && personCards[1]) {
+        const imgP = personCards[1].querySelector('.arch-photo');
+        if (imgP) imgP.src = ft.pria;
+      }
+      const galeriList = Array.isArray(ft.galeri) ? ft.galeri : [];
+      const gImgs = document.querySelectorAll('#galleryGrid .gallery-item img');
+      galeriList.forEach((src, idx) => {
+        if (src && gImgs[idx]) {
+          gImgs[idx].src = src;
+          if (typeof gallerySrcs !== 'undefined') gallerySrcs[idx] = src;
+        }
+      });
     })();
   </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel Data Klien – Undangan Digital</title>scri
+  <title>Panel Data Klien – Undangan Digital</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='30'%20fill='%231b2e24'%20stroke='%23d4af37'%20stroke-width='3'/%3E%3Cpath%20d='M22%2023L25%2014L32%2019L39%2014L42%2023Z'%20fill='%23f3d58d'/%3E%3Ccircle%20cx='25'%20cy='38'%20r='11'%20fill='none'%20stroke='%23f3d58d'%20stroke-width='4'/%3E%3Ccircle%20cx='39'%20cy='38'%20r='11'%20fill='none'%20stroke='%23d4af37'%20stroke-width='4'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -77,6 +77,17 @@
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .hint-box {
+      background: #eef3ef;
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--sage-dark);
+      line-height: 1.55;
+      margin-bottom: 14px;
     }
 
     .sub-box {
@@ -262,7 +273,7 @@
     <div class="header">
       <div class="badge">AbdySetyo Digital • Panel Admin</div>
       <h1>Editor Data Klien</h1>
-      <p>Isi data pengantin sekali, lalu Download atau Salin ke <code>data-klien.js</code></p>
+      <p>Isi data pengantin sekali, lalu Salin atau Download ke <code>data-klien.js</code></p>
     </div>
 
     <!-- 1. Info Utama -->
@@ -295,7 +306,7 @@
       <div class="toggle-row">
         <div>
           <strong>Mode Dengan Foto Mempelai</strong>
-          <span>Matikan jika klien memesan versi tanpa foto (khusus tema yang mendukung)</span>
+          <span>Matikan jika klien memesan versi tanpa foto</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="modeFoto" checked />
@@ -493,6 +504,54 @@
         <div class="field"><label for="ls3_cerita">Cerita Singkat</label><textarea id="ls3_cerita" rows="2"></textarea></div>
       </div>
     </div>
+
+    <!-- 6. Foto Mempelai & Galeri -->
+    <div class="card">
+      <div class="card-title">6. Foto Mempelai & Galeri (Opsional)</div>
+      <div class="hint-box">
+        <strong>Cara pakai:</strong> Taruh file foto klien di dalam folder project (sejajar dengan <code>index.html</code>), lalu ketik persis nama filenya di bawah (contoh: <code>wanita.jpg</code> atau <code>galeri1.png</code>). <strong>Kosongkan</strong> jika ingin tetap memakai foto demo.
+      </div>
+      <div class="sub-box">
+        <div class="sub-title">Foto Profil Mempelai</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f_wanita">Foto Mempelai Wanita</label>
+            <input type="text" id="f_wanita" placeholder="Contoh: wanita.jpg" />
+          </div>
+          <div class="field">
+            <label for="f_pria">Foto Mempelai Pria</label>
+            <input type="text" id="f_pria" placeholder="Contoh: pria.jpg" />
+          </div>
+        </div>
+      </div>
+      <div class="sub-box">
+        <div class="sub-title">Foto Galeri Prewedding (5 Slot)</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f_g1">Galeri 1 (Tegak / Portrait)</label>
+            <input type="text" id="f_g1" placeholder="Contoh: galeri1.jpg" />
+          </div>
+          <div class="field">
+            <label for="f_g2">Galeri 2 (Tegak / Portrait)</label>
+            <input type="text" id="f_g2" placeholder="Contoh: galeri2.jpg" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="f_g3">Galeri 3 (Melebar / Landscape — Foto Besar Tengah)</label>
+          <input type="text" id="f_g3" placeholder="Contoh: galeri3.jpg" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f_g4">Galeri 4 (Tegak / Portrait)</label>
+            <input type="text" id="f_g4" placeholder="Contoh: galeri4.jpg" />
+          </div>
+          <div class="field">
+            <label for="f_g5">Galeri 5 (Tegak / Portrait)</label>
+            <input type="text" id="f_g5" placeholder="Contoh: galeri5.jpg" />
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="sticky-bar">
@@ -504,6 +563,7 @@
   </div>
 
   <div class="toast" id="toast">Berhasil!</div>
+
   <script src="data-klien.js"></script>
   <script>
     const el = id => document.getElementById(id);
@@ -571,6 +631,14 @@
         el(`ls${i + 1}_judul`).value = item.judul || '';
         el(`ls${i + 1}_cerita`).value = item.cerita || '';
       });
+
+      const ft = d.foto || {};
+      const fg = Array.isArray(ft.galeri) ? ft.galeri : [];
+      el('f_wanita').value = ft.wanita || '';
+      el('f_pria').value = ft.pria || '';
+      [1, 2, 3, 4, 5].forEach((n, idx) => {
+        el(`f_g${n}`).value = fg[idx] || '';
+      });
     }
 
     function collectData() {
@@ -627,7 +695,12 @@
           tahun: el(`ls${n}_tahun`).value.trim(),
           judul: el(`ls${n}_judul`).value.trim(),
           cerita: el(`ls${n}_cerita`).value.trim()
-        }))
+        })),
+        foto: {
+          wanita: el('f_wanita').value.trim(),
+          pria: el('f_pria').value.trim(),
+          galeri: [1, 2, 3, 4, 5].map(n => el(`f_g${n}`).value.trim())
+        }
       };
     }
 
