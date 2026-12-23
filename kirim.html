@@ -425,7 +425,7 @@ Siti Aminah & Partner"></textarea>
   </div>
 
   <div class="toast" id="toast">Berhasil disalin!</div>
-
+<script src="data-klien.js"></script>
   <script>
     const STORAGE_KEY = 'royal_palace_guest_sender_v1';
 
@@ -477,7 +477,7 @@ Ditunggu banget kehadiran dan doa baiknya. Sampai ketemu di hari bahagia nanti!`
 
     let state = {
       baseUrl: getDefaultBaseUrl(),
-      coupleName: 'Rania & Fajar',
+      coupleName: (window.DATA_KLIEN && window.DATA_KLIEN.namaPanggilanGabungan) || 'Rania & Fajar',
       activeTemplate: 'islami',
       messageTemplate: TEMPLATES.islami,
       guests: []

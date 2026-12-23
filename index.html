@@ -2720,6 +2720,7 @@
 
   <!-- Toast -->
   <div class="toast" id="toast"></div>
+  <script src="data-klien.js"></script>
 
   <script>
     /* ============================================================
@@ -3149,8 +3150,9 @@
     /* ============================================================
        7. LIVE COUNTDOWN (25 APRIL 2027, 08:00 WIB)
        ============================================================ */
-    const targetDate = new Date('2027-04-25T08:00:00+07:00').getTime();
-
+    const rawCd = (window.DATA_KLIEN && window.DATA_KLIEN.tanggalCountdown) || '2027-04-25T08:00';
+    const isoCd = rawCd.length === 16 ? rawCd + ':00+07:00' : rawCd;
+    const targetDate = new Date(isoCd).getTime();
     function updateCountdown() {
       const now = Date.now();
       const diff = Math.max(0, targetDate - now);
@@ -3627,6 +3629,198 @@
         requestAnimationFrame(draw);
       }
       draw();
+    })();
+  </script>
+  <!-- PENGHUBUNG OTOMATIS DATA KLIEN (data-klien.js) -->
+  <script>
+    (function applyDataKlien() {
+      const d = window.DATA_KLIEN;
+      if (!d) return;
+
+      const esc = (str) => {
+        const div = document.createElement('div');
+        div.textContent = str || '';
+        return div.innerHTML;
+      };
+
+      const setText = (sel, val) => {
+        if (!val) return;
+        const el = document.querySelector(sel);
+        if (el) el.textContent = val;
+      };
+
+      const formatOrtu = (txt) => {
+        if (!txt) return '';
+        const m = txt.match(/^(.*?\bdari\b)\s*(.+)$/i);
+        return m ? `${esc(m[1])}<br /><strong>${esc(m[2])}</strong>` : esc(txt);
+      };
+
+      // 1. Judul Tab, Inisial, Cover & Hero
+      if (d.judulWeb) document.title = d.judulWeb;
+      setText('.preloader-crest', d.inisial);
+      setText('.royal-monogram', d.inisial);
+      setText('.cover-overlay .couple-script', d.namaPanggilanGabungan);
+      setText('.hero-title-group .couple-script', d.namaPanggilanGabungan);
+      setText('.hero-date-pill', d.teksTanggalCover);
+
+      if (d.tanggalCountdown && d.tanggalCountdown.length >= 10) {
+        const [yyyy, mm, dd] = d.tanggalCountdown.slice(0, 10).split('-');
+        if (yyyy && mm && dd) setText('.wedding-date-royal', `${dd} · ${mm} · ${yyyy}`);
+      } else {
+        setText('.wedding-date-royal', d.teksTanggalCover);
+      }
+
+      // 2. Mode Default Dengan/Tanpa Foto
+      if (d.modeFoto === false) {
+        document.body.classList.add('no-photo-mode');
+        setText('#modeToggleLabel', 'Tanpa Foto');
+        setText('#galleryKicker', 'Prayer & Blessings');
+        setText('#galleryTitle', 'Doa & Harapan');
+        setText('#navGalleryLabel', 'Doa');
+      }
+
+      // 3. Profil Kedua Mempelai
+      const personCards = document.querySelectorAll('#mempelai .person-card');
+      const coupleData = [d.wanita, d.pria];
+      coupleData.forEach((p, idx) => {
+        const card = personCards[idx];
+        if (!card || !p) return;
+        const initial = (p.namaPanggilan || p.namaLengkap || '').trim().charAt(0).toUpperCase();
+        const mono = card.querySelector('.arch-monogram-letter');
+        if (mono && initial) mono.textContent = initial;
+
+        const img = card.querySelector('.arch-photo');
+        if (img && p.namaLengkap) img.alt = p.namaLengkap;
+
+        const nameEl = card.querySelector('.person-name');
+        if (nameEl && p.namaLengkap) nameEl.textContent = p.namaLengkap;
+
+        const ortuEl = card.querySelector('.person-parents');
+        if (ortuEl && p.keteranganOrtu) ortuEl.innerHTML = formatOrtu(p.keteranganOrtu);
+
+        const igEl = card.querySelector('.ig-pill');
+        if (igEl) {
+          if (p.instagram) {
+            igEl.style.display = '';
+            igEl.textContent = p.instagram;
+            igEl.onclick = (e) => {
+              e.preventDefault();
+              if (typeof showToast === 'function') showToast(p.instagram);
+            };
+          } else {
+            igEl.style.display = 'none';
+          }
+        }
+      });
+
+      // 4. Jadwal Akad & Resepsi + Link Maps & Google Calendar
+      const eventCards = document.querySelectorAll('#acara .event-card');
+      const eventsData = [d.akad, d.resepsi];
+      const calDate = (d.tanggalCountdown || '2027-04-25').slice(0, 10).replace(/-/g, '');
+      eventsData.forEach((ev, idx) => {
+        const card = eventCards[idx];
+        if (!card || !ev) return;
+
+        const titleEl = card.querySelector('.event-title');
+        if (titleEl && ev.judul) titleEl.textContent = ev.judul;
+
+        const metaEl = card.querySelector('.event-meta');
+        if (metaEl && ev.hariTanggal) metaEl.textContent = ev.hariTanggal;
+
+        const timeEl = card.querySelector('.event-time');
+        if (timeEl && ev.jam) {
+          timeEl.textContent = /^pukul/i.test(ev.jam) ? ev.jam : `Pukul ${ev.jam}`;
+        }
+
+        const venueEl = card.querySelector('.event-venue');
+        if (venueEl && (ev.tempat || ev.alamat)) {
+          venueEl.innerHTML = `<strong>${esc(ev.tempat)}</strong><br />${esc(ev.alamat)}`;
+        }
+
+        const mapsBtn = card.querySelector('.btn-sage');
+        if (mapsBtn && ev.linkMaps) mapsBtn.href = ev.linkMaps;
+
+        const calBtn = card.querySelector('.btn-outline-gold');
+        if (calBtn && ev.judul) {
+          const textParam = encodeURIComponent(`${ev.judul} ${d.namaPanggilanGabungan || ''}`.trim());
+          const locParam = encodeURIComponent(`${ev.tempat || ''} ${ev.alamat || ''}`.trim());
+          const times = idx === 0 ? `${calDate}T010000Z/${calDate}T030000Z` : `${calDate}T040000Z/${calDate}T080000Z`;
+          calBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${textParam}&dates=${times}&location=${locParam}`;
+        }
+      });
+
+      // 5. Kisah Cinta (Love Story)
+      const storyItems = document.querySelectorAll('#story .story-item');
+      const stories = Array.isArray(d.loveStory) ? d.loveStory : [];
+      storyItems.forEach((item, idx) => {
+        const st = stories[idx];
+        if (!st || (!st.judul && !st.cerita)) {
+          item.style.display = 'none';
+          return;
+        }
+        item.style.display = '';
+        const yEl = item.querySelector('.story-year');
+        const hEl = item.querySelector('.story-heading');
+        const bEl = item.querySelector('.story-body');
+        if (yEl) yEl.textContent = st.tahun || '';
+        if (hEl) hEl.textContent = st.judul || '';
+        if (bEl) bEl.textContent = st.cerita || '';
+      });
+
+      // 6. Amplop Digital & Alamat Kado
+      const bankCards = document.querySelectorAll('#giftDrawer .bank-card');
+      const amp = d.amplop || {};
+      [amp.rekening1, amp.rekening2].forEach((rek, idx) => {
+        const card = bankCards[idx];
+        if (!card) return;
+        if (!rek || !rek.nomor) {
+          card.style.display = 'none';
+          return;
+        }
+        card.style.display = '';
+        const bn = card.querySelector('.bank-name');
+        const bnum = card.querySelector('.bank-number');
+        const bh = card.querySelector('.bank-holder');
+        const copyBtn = card.querySelector('.btn-copy');
+        if (bn) bn.textContent = rek.bank || '';
+        if (bnum) bnum.textContent = rek.nomor || '';
+        if (bh) bh.textContent = rek.atasNama ? `a.n. ${rek.atasNama}` : '';
+        if (copyBtn) {
+          const cleanNo = rek.nomor.replace(/\s+/g, '');
+          const label = `No. Rekening ${rek.bank || ''}`.trim();
+          copyBtn.onclick = () => {
+            if (typeof copyRekening === 'function') copyRekening(cleanNo, label);
+          };
+        }
+      });
+
+      const kadoCard = bankCards[2];
+      if (kadoCard) {
+        if (!amp.alamatKado) {
+          kadoCard.style.display = 'none';
+        } else {
+          kadoCard.style.display = '';
+          const kh = kadoCard.querySelector('.bank-holder');
+          const kBtn = kadoCard.querySelector('.btn-copy');
+          if (kh) kh.textContent = amp.alamatKado;
+          if (kBtn) {
+            kBtn.onclick = () => {
+              if (typeof copyRekening === 'function') copyRekening(amp.alamatKado, 'Alamat Kado');
+            };
+          }
+        }
+      }
+
+      // 7. RSVP Placeholder & Penutup
+      const wishInput = document.getElementById('inputWish');
+      if (wishInput && d.namaPanggilanGabungan) {
+        wishInput.placeholder = `Tulis doa terbaik untuk ${d.namaPanggilanGabungan}...`;
+      }
+      setText('.closing-names', d.namaPanggilanGabungan);
+      const closingFamily = document.querySelector('.closing-names + p');
+      if (closingFamily && d.namaPanggilanGabungan) {
+        closingFamily.textContent = `Keluarga Besar ${d.namaPanggilanGabungan}`;
+      }
     })();
   </script>
 </body>

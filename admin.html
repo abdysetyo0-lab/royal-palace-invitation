@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Data Klien – Undangan Digital</title>scri
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='30'%20fill='%231b2e24'%20stroke='%23d4af37'%20stroke-width='3'/%3E%3Cpath%20d='M22%2023L25%2014L32%2019L39%2014L42%2023Z'%20fill='%23f3d58d'/%3E%3Ccircle%20cx='25'%20cy='38'%20r='11'%20fill='none'%20stroke='%23f3d58d'%20stroke-width='4'/%3E%3Ccircle%20cx='39'%20cy='38'%20r='11'%20fill='none'%20stroke='%23d4af37'%20stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sage-dark: #1b2e24;
+      --sage: #2d4739;
+      --cream: #f8f6f0;
+      --white: #ffffff;
+      --gold: #c6a15b;
+      --text: #1f2a24;
+      --muted: #5d6e64;
+      --border: #dce4de;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(160deg, #1b2e24 0%, #273e31 45%, #16241d 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 110px;
+    }
+
+    .container { max-width: 780px; margin: 0 auto; }
+
+    .header {
+      text-align: center;
+      color: var(--white);
+      margin-bottom: 20px;
+      padding: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f3dfb6;
+      border: 1px solid rgba(198, 161, 91, 0.55);
+      background: rgba(198, 161, 91, 0.12);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(22px, 5vw, 30px);
+      color: #fffdf8;
+      margin-bottom: 6px;
+    }
+
+    .header p { font-size: 13.5px; color: #cfddd4; }
+
+    .card {
+      background: var(--cream);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(198, 161, 91, 0.35);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sub-box {
+      background: #f2f5f2;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .sub-box:last-child { margin-bottom: 0; }
+
+    .sub-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sage);
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .field { margin-bottom: 12px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sage-dark);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"], input[type="datetime-local"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.18);
+    }
+
+    textarea { resize: vertical; line-height: 1.5; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .toggle-row strong { font-size: 13.5px; color: var(--sage-dark); display: block; }
+    .toggle-row span { font-size: 12px; color: var(--muted); }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #c5cfc9;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider { background: var(--sage-dark); }
+    .switch input:checked + .slider:before { transform: translateX(22px); }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(22, 36, 29, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(198, 161, 91, 0.45);
+      padding: 12px 16px;
+      z-index: 100;
+    }
+
+    .sticky-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 150px;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d8b56c, #b58d42);
+      color: #16241d;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #f8ecd2;
+      border: 1.5px solid rgba(198, 161, 91, 0.65);
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--sage-dark);
+      color: #fffaf0;
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">AbdySetyo Digital • Panel Admin</div>
+      <h1>Editor Data Klien</h1>
+      <p>Isi data pengantin sekali, lalu Download atau Salin ke <code>data-klien.js</code></p>
+    </div>
+
+    <!-- 1. Info Utama -->
+    <div class="card">
+      <div class="card-title">1. Informasi Utama & Cover</div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="inisial">Inisial Logo</label>
+          <input type="text" id="inisial" placeholder="Contoh: R&F" />
+        </div>
+        <div class="field">
+          <label for="namaPanggilanGabungan">Nama Gabungan (Cover)</label>
+          <input type="text" id="namaPanggilanGabungan" placeholder="Contoh: Rania & Fajar" />
+        </div>
+        <div class="field">
+          <label for="teksTanggalCover">Teks Tanggal Cover</label>
+          <input type="text" id="teksTanggalCover" placeholder="Minggu, 20 Juli 2027" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="judulWeb">Judul Tab Browser</label>
+          <input type="text" id="judulWeb" placeholder="The Royal Wedding of Rania & Fajar" />
+        </div>
+        <div class="field">
+          <label for="tanggalCountdown">Tanggal & Jam Hitung Mundur</label>
+          <input type="datetime-local" id="tanggalCountdown" />
+        </div>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <strong>Mode Dengan Foto Mempelai</strong>
+          <span>Matikan jika klien memesan versi tanpa foto (khusus tema yang mendukung)</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="modeFoto" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- 2. Data Mempelai -->
+    <div class="card">
+      <div class="card-title">2. Data Kedua Mempelai</div>
+      <div class="sub-box">
+        <div class="sub-title">Mempelai Wanita</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="w_panggilan">Nama Panggilan</label>
+            <input type="text" id="w_panggilan" />
+          </div>
+          <div class="field">
+            <label for="w_ig">Instagram (opsional)</label>
+            <input type="text" id="w_ig" placeholder="@username" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="w_lengkap">Nama Lengkap & Gelar</label>
+          <input type="text" id="w_lengkap" />
+        </div>
+        <div class="field">
+          <label for="w_ortu">Keterangan Orang Tua</label>
+          <input type="text" id="w_ortu" />
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <div class="sub-title">Mempelai Pria</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="p_panggilan">Nama Panggilan</label>
+            <input type="text" id="p_panggilan" />
+          </div>
+          <div class="field">
+            <label for="p_ig">Instagram (opsional)</label>
+            <input type="text" id="p_ig" placeholder="@username" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="p_lengkap">Nama Lengkap & Gelar</label>
+          <input type="text" id="p_lengkap" />
+        </div>
+        <div class="field">
+          <label for="p_ortu">Keterangan Orang Tua</label>
+          <input type="text" id="p_ortu" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Acara -->
+    <div class="card">
+      <div class="card-title">3. Jadwal & Lokasi Acara</div>
+      <div class="sub-box">
+        <div class="sub-title">Acara 1 (Akad Nikah)</div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="a1_judul">Judul Acara</label>
+            <input type="text" id="a1_judul" />
+          </div>
+          <div class="field">
+            <label for="a1_tanggal">Hari & Tanggal</label>
+            <input type="text" id="a1_tanggal" />
+          </div>
+          <div class="field">
+            <label for="a1_jam">Jam</label>
+            <input type="text" id="a1_jam" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="a1_tempat">Nama Tempat / Gedung</label>
+            <input type="text" id="a1_tempat" />
+          </div>
+          <div class="field">
+            <label for="a1_maps">Link Google Maps</label>
+            <input type="text" id="a1_maps" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="a1_alamat">Alamat Lengkap</label>
+          <textarea id="a1_alamat" rows="2"></textarea>
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <div class="sub-title">Acara 2 (Resepsi)</div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="a2_judul">Judul Acara</label>
+            <input type="text" id="a2_judul" />
+          </div>
+          <div class="field">
+            <label for="a2_tanggal">Hari & Tanggal</label>
+            <input type="text" id="a2_tanggal" />
+          </div>
+          <div class="field">
+            <label for="a2_jam">Jam</label>
+            <input type="text" id="a2_jam" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="a2_tempat">Nama Tempat / Gedung</label>
+            <input type="text" id="a2_tempat" />
+          </div>
+          <div class="field">
+            <label for="a2_maps">Link Google Maps</label>
+            <input type="text" id="a2_maps" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="a2_alamat">Alamat Lengkap</label>
+          <textarea id="a2_alamat" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Amplop Digital -->
+    <div class="card">
+      <div class="card-title">4. Amplop Digital & Kirim Kado</div>
+      <div class="sub-box">
+        <div class="sub-title">Rekening / E-Wallet 1</div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="r1_bank">Nama Bank / E-Wallet</label>
+            <input type="text" id="r1_bank" />
+          </div>
+          <div class="field">
+            <label for="r1_nomor">Nomor Rekening / HP</label>
+            <input type="text" id="r1_nomor" />
+          </div>
+          <div class="field">
+            <label for="r1_an">Atas Nama</label>
+            <input type="text" id="r1_an" />
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <div class="sub-title">Rekening / E-Wallet 2</div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="r2_bank">Nama Bank / E-Wallet</label>
+            <input type="text" id="r2_bank" />
+          </div>
+          <div class="field">
+            <label for="r2_nomor">Nomor Rekening / HP</label>
+            <input type="text" id="r2_nomor" />
+          </div>
+          <div class="field">
+            <label for="r2_an">Atas Nama</label>
+            <input type="text" id="r2_an" />
+          </div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top: 12px;">
+        <label for="alamatKado">Alamat Kirim Kado Fisik</label>
+        <textarea id="alamatKado" rows="2"></textarea>
+      </div>
+    </div>
+
+    <!-- 5. Love Story -->
+    <div class="card">
+      <div class="card-title">5. Kisah Cinta (Love Story)</div>
+      <div class="sub-box">
+        <div class="sub-title">Tahap 1</div>
+        <div class="grid-2">
+          <div class="field"><label for="ls1_tahun">Tahun / Momen</label><input type="text" id="ls1_tahun" /></div>
+          <div class="field"><label for="ls1_judul">Judul</label><input type="text" id="ls1_judul" /></div>
+        </div>
+        <div class="field"><label for="ls1_cerita">Cerita Singkat</label><textarea id="ls1_cerita" rows="2"></textarea></div>
+      </div>
+      <div class="sub-box">
+        <div class="sub-title">Tahap 2</div>
+        <div class="grid-2">
+          <div class="field"><label for="ls2_tahun">Tahun / Momen</label><input type="text" id="ls2_tahun" /></div>
+          <div class="field"><label for="ls2_judul">Judul</label><input type="text" id="ls2_judul" /></div>
+        </div>
+        <div class="field"><label for="ls2_cerita">Cerita Singkat</label><textarea id="ls2_cerita" rows="2"></textarea></div>
+      </div>
+      <div class="sub-box">
+        <div class="sub-title">Tahap 3</div>
+        <div class="grid-2">
+          <div class="field"><label for="ls3_tahun">Tahun / Momen</label><input type="text" id="ls3_tahun" /></div>
+          <div class="field"><label for="ls3_judul">Judul</label><input type="text" id="ls3_judul" /></div>
+        </div>
+        <div class="field"><label for="ls3_cerita">Cerita Singkat</label><textarea id="ls3_cerita" rows="2"></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <button type="button" class="btn btn-gold" id="downloadBtn">Download data-klien.js</button>
+      <button type="button" class="btn btn-outline" id="copyBtn">Salin Kode JS</button>
+      <a href="kirim.html" class="btn btn-outline" style="flex: 0 0 auto; min-width: 120px;">Ke Kirim WA</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Berhasil!</div>
+  <script src="data-klien.js"></script>
+  <script>
+    const el = id => document.getElementById(id);
+    const toastEl = el('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    function fillForm(d) {
+      if (!d) return;
+      el('inisial').value = d.inisial || '';
+      el('namaPanggilanGabungan').value = d.namaPanggilanGabungan || '';
+      el('judulWeb').value = d.judulWeb || '';
+      el('teksTanggalCover').value = d.teksTanggalCover || '';
+      el('tanggalCountdown').value = (d.tanggalCountdown || '').slice(0, 16);
+      el('modeFoto').checked = d.modeFoto !== false;
+
+      const w = d.wanita || {};
+      el('w_panggilan').value = w.namaPanggilan || '';
+      el('w_lengkap').value = w.namaLengkap || '';
+      el('w_ortu').value = w.keteranganOrtu || '';
+      el('w_ig').value = w.instagram || '';
+
+      const p = d.pria || {};
+      el('p_panggilan').value = p.namaPanggilan || '';
+      el('p_lengkap').value = p.namaLengkap || '';
+      el('p_ortu').value = p.keteranganOrtu || '';
+      el('p_ig').value = p.instagram || '';
+
+      const a1 = d.akad || {};
+      el('a1_judul').value = a1.judul || '';
+      el('a1_tanggal').value = a1.hariTanggal || '';
+      el('a1_jam').value = a1.jam || '';
+      el('a1_tempat').value = a1.tempat || '';
+      el('a1_alamat').value = a1.alamat || '';
+      el('a1_maps').value = a1.linkMaps || '';
+
+      const a2 = d.resepsi || {};
+      el('a2_judul').value = a2.judul || '';
+      el('a2_tanggal').value = a2.hariTanggal || '';
+      el('a2_jam').value = a2.jam || '';
+      el('a2_tempat').value = a2.tempat || '';
+      el('a2_alamat').value = a2.alamat || '';
+      el('a2_maps').value = a2.linkMaps || '';
+
+      const amp = d.amplop || {};
+      const r1 = amp.rekening1 || {};
+      const r2 = amp.rekening2 || {};
+      el('r1_bank').value = r1.bank || '';
+      el('r1_nomor').value = r1.nomor || '';
+      el('r1_an').value = r1.atasNama || '';
+      el('r2_bank').value = r2.bank || '';
+      el('r2_nomor').value = r2.nomor || '';
+      el('r2_an').value = r2.atasNama || '';
+      el('alamatKado').value = amp.alamatKado || '';
+
+      const ls = d.loveStory || [];
+      [0, 1, 2].forEach(i => {
+        const item = ls[i] || {};
+        el(`ls${i + 1}_tahun`).value = item.tahun || '';
+        el(`ls${i + 1}_judul`).value = item.judul || '';
+        el(`ls${i + 1}_cerita`).value = item.cerita || '';
+      });
+    }
+
+    function collectData() {
+      return {
+        tema: (window.DATA_KLIEN && window.DATA_KLIEN.tema) || "Royal Palace",
+        inisial: el('inisial').value.trim(),
+        namaPanggilanGabungan: el('namaPanggilanGabungan').value.trim(),
+        judulWeb: el('judulWeb').value.trim(),
+        teksTanggalCover: el('teksTanggalCover').value.trim(),
+        tanggalCountdown: el('tanggalCountdown').value.trim(),
+        modeFoto: el('modeFoto').checked,
+        wanita: {
+          namaPanggilan: el('w_panggilan').value.trim(),
+          namaLengkap: el('w_lengkap').value.trim(),
+          keteranganOrtu: el('w_ortu').value.trim(),
+          instagram: el('w_ig').value.trim()
+        },
+        pria: {
+          namaPanggilan: el('p_panggilan').value.trim(),
+          namaLengkap: el('p_lengkap').value.trim(),
+          keteranganOrtu: el('p_ortu').value.trim(),
+          instagram: el('p_ig').value.trim()
+        },
+        akad: {
+          judul: el('a1_judul').value.trim(),
+          hariTanggal: el('a1_tanggal').value.trim(),
+          jam: el('a1_jam').value.trim(),
+          tempat: el('a1_tempat').value.trim(),
+          alamat: el('a1_alamat').value.trim(),
+          linkMaps: el('a1_maps').value.trim()
+        },
+        resepsi: {
+          judul: el('a2_judul').value.trim(),
+          hariTanggal: el('a2_tanggal').value.trim(),
+          jam: el('a2_jam').value.trim(),
+          tempat: el('a2_tempat').value.trim(),
+          alamat: el('a2_alamat').value.trim(),
+          linkMaps: el('a2_maps').value.trim()
+        },
+        amplop: {
+          rekening1: {
+            bank: el('r1_bank').value.trim(),
+            nomor: el('r1_nomor').value.trim(),
+            atasNama: el('r1_an').value.trim()
+          },
+          rekening2: {
+            bank: el('r2_bank').value.trim(),
+            nomor: el('r2_nomor').value.trim(),
+            atasNama: el('r2_an').value.trim()
+          },
+          alamatKado: el('alamatKado').value.trim()
+        },
+        loveStory: [1, 2, 3].map(n => ({
+          tahun: el(`ls${n}_tahun`).value.trim(),
+          judul: el(`ls${n}_judul`).value.trim(),
+          cerita: el(`ls${n}_cerita`).value.trim()
+        }))
+      };
+    }
+
+    function generateFileContent() {
+      return `window.DATA_KLIEN = ${JSON.stringify(collectData(), null, 2)};\n`;
+    }
+
+    el('downloadBtn').addEventListener('click', () => {
+      const blob = new Blob([generateFileContent()], { type: 'application/javascript;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data-klien.js';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('File data-klien.js berhasil didownload!');
+    });
+
+    el('copyBtn').addEventListener('click', async () => {
+      const code = generateFileContent();
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast('Kode disalin! Tinggal paste ke data-klien.js');
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Kode disalin! Tinggal paste ke data-klien.js');
+      }
+    });
+
+    if (window.DATA_KLIEN) {
+      fillForm(window.DATA_KLIEN);
+    }
+  </script>
+</body>
+</html>
